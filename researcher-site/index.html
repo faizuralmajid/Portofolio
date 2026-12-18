@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faizurrahman 'Allam Majid — Researcher, BRIN</title>
+<meta name="description" content="Engineer-researcher at the National Research and Innovation Agency (BRIN), Indonesia. IoT and LoRaWAN for maritime infrastructure, applied deep learning, data integrity, and post-quantum cryptography for constrained devices.">
+<meta property="og:title" content="Faizurrahman 'Allam Majid — Researcher, BRIN">
+<meta property="og:description" content="IoT and LoRaWAN for maritime infrastructure, applied deep learning, data integrity, and post-quantum cryptography for constrained devices.">
+<meta property="og:image" content="photo.jpg">
+<meta property="og:type" content="profile">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3EFM%3C/text%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #fbfaf7;
+    --panel: #ffffff;
+    --ink: #1b2430;
+    --muted: #5b6573;
+    --faint: #8a929c;
+    --rule: #e4e1da;
+    --accent: #1f3a5f;
+    --accent-soft: #e8eef6;
+    --mark: #b4542a;
+    --serif: "Iowan Old Style", "Source Serif Pro", "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  [data-theme="dark"] {
+    --paper: #11161c;
+    --panel: #171d25;
+    --ink: #e6e8eb;
+    --muted: #a3acb7;
+    --faint: #7b8590;
+    --rule: #2a323c;
+    --accent: #9dbbe3;
+    --accent-soft: #1d2a3a;
+    --mark: #e39a74;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+  a:hover { text-decoration-color: currentColor; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  .nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--paper) 88%, transparent);
+    backdrop-filter: saturate(140%) blur(8px);
+    border-bottom: 1px solid var(--rule);
+  }
+  .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
+  .nav .brand { font-family: var(--serif); font-weight: 600; color: var(--ink); text-decoration: none; font-size: 17px; white-space: nowrap; }
+  .nav ul { display: flex; gap: 20px; list-style: none; margin: 0 0 0 auto; padding: 0; overflow-x: auto; scrollbar-width: none; }
+  .nav ul a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
+  .nav ul a:hover { color: var(--ink); }
+  .theme {
+    border: 1px solid var(--rule); background: transparent; color: var(--muted);
+    width: 34px; height: 34px; border-radius: 8px; cursor: pointer; flex: none;
+    display: grid; place-items: center;
+  }
+  .theme:hover { color: var(--ink); }
+
+  /* hero */
+  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: start; }
+  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mark); margin: 0 0 16px; }
+  h1 { font: 600 44px/1.12 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
+  .role { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 560px; }
+  .role strong { color: var(--ink); font-weight: 600; }
+  .ids { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .ids a {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
+    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
+    color: var(--ink); text-decoration: none; font-size: 13.5px;
+  }
+  .ids a:hover { border-color: var(--accent); color: var(--accent); }
+  .ids .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .7; }
+  .photo { margin: 0; }
+  .photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: center 15%; border-radius: 10px; display: block; border: 1px solid var(--rule); }
+  .photo figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
+  .stats div { padding: 18px 0; }
+  .stats div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
+  .stats b { display: block; font: 600 28px/1.1 var(--serif); }
+  .stats span { font-size: 13px; color: var(--muted); }
+
+  /* sections */
+  section { padding: 48px 0 8px; }
+  h2 {
+    font: 600 26px/1.2 var(--serif); margin: 0 0 24px;
+    display: flex; align-items: baseline; gap: 12px;
+  }
+  h2 .n { font: 500 12px/1 var(--mono); color: var(--faint); letter-spacing: .06em; }
+  h3 { font: 600 17px/1.35 var(--sans); margin: 0 0 6px; }
+  .lede { font-size: 17.5px; max-width: 720px; margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .small { font-size: 14px; }
+
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px; }
+  .card p { margin: 0; color: var(--muted); font-size: 15px; }
+  .tag { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mark); border: 1px solid color-mix(in srgb, var(--mark) 40%, transparent); border-radius: 4px; padding: 4px 6px; margin-bottom: 10px; }
+  .card .k { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 10px; }
+
+  /* publications */
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--rule); }
+  .pubs li:last-child { border-bottom: 1px solid var(--rule); }
+  .yr { font: 500 14px/1.6 var(--mono); color: var(--faint); }
+  .pt { font-weight: 600; margin: 0 0 3px; line-height: 1.45; }
+  .pa { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .pa b { color: var(--ink); font-weight: 600; }
+  .pv { margin: 2px 0 0; font-size: 14.5px; font-style: italic; color: var(--muted); }
+  .pl { margin: 6px 0 0; font-size: 13.5px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .badge { font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); letter-spacing: .03em; }
+  .badge.wip { background: transparent; border: 1px dashed var(--faint); color: var(--muted); }
+  .star { color: var(--mark); font-size: 12px; }
+
+  /* tables / timelines */
+  .tl { list-style: none; margin: 0; padding: 0; }
+  .tl li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
+  .tl li:last-child { border-bottom: 1px solid var(--rule); }
+  .tl .when { font: 500 13.5px/1.6 var(--mono); color: var(--faint); }
+  .tl p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
+
+  .ip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
+  .ip .card b { font: 600 30px/1 var(--serif); display: block; margin-bottom: 6px; color: var(--ink); }
+  details { border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
+  summary { cursor: pointer; padding: 14px 20px; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--faint); font-family: var(--mono); }
+  details[open] summary::after { content: "−"; }
+  details table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  details th, details td { text-align: left; padding: 10px 20px; border-top: 1px solid var(--rule); vertical-align: top; }
+  details th { font: 500 11px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
+  details td:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
+
+  .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
+  .contact dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; row-gap: 10px; font-size: 15px; }
+  .contact dt { color: var(--faint); font: 500 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
+  .contact dd { margin: 0; }
+
+  footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--faint); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  @media (max-width: 760px) {
+    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
+    .photo { max-width: 200px; order: -1; }
+    h1 { font-size: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
+    .grid2, .ip, .contact { grid-template-columns: 1fr; }
+    .tl li, .pubs li { grid-template-columns: 1fr; gap: 4px; }
+    .nav ul { display: none; }
+    .nav .theme { margin-left: auto; }
+    details td:last-child { white-space: normal; }
+  }
+  @media print {
+    .nav, .theme { display: none; }
+    body { background: #fff; }
+    details { border: 0; } details > table { display: table; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" aria-label="Sections">
+  <div class="wrap">
+    <a class="brand" href="#top">F. A. Majid</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#ip">IP</a></li>
+      <li><a href="#cv">CV</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button class="theme" type="button" aria-label="Toggle dark mode" id="theme">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="top">
+  <div class="wrap">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Researcher · BRIN, Indonesia</p>
+        <h1>Faizurrahman 'Allam Majid</h1>
+        <p class="role"><strong>Engineer-researcher</strong> at the Research Center for Electronics, National Research and Innovation Agency (BRIN). I work on IoT and LoRaWAN for maritime infrastructure, applied deep learning, and data integrity on edge devices.</p>
+        <ul class="ids">
+          <li><a href="https://orcid.org/0009-0009-6527-0427"><span class="dot"></span>ORCID</a></li>
+          <li><a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ"><span class="dot"></span>Google Scholar</a></li>
+          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000"><span class="dot"></span>Scopus</a></li>
+          <li><a href="https://ieeexplore.ieee.org/author/182866238411859"><span class="dot"></span>IEEE Xplore</a></li>
+          <li><a href="https://www.linkedin.com/in/faizurrahman-allam-majid"><span class="dot"></span>LinkedIn</a></li>
+          <li><a href="mailto:faiz007@brin.go.id"><span class="dot"></span>faiz007@brin.go.id</a></li>
+        </ul>
+      </div>
+      <figure class="photo">
+        <img src="photo.jpg" alt="Portrait of Faizurrahman 'Allam Majid" width="533" height="800">
+      </figure>
+    </header>
+
+    <div class="stats" aria-label="At a glance">
+      <div><b>7</b><span>published papers</span></div>
+      <div><b>2</b><span>journal papers in press</span></div>
+      <div><b>27</b><span>patents, copyrights &amp; designs</span></div>
+      <div><b>11</b><span>research projects since 2019</span></div>
+    </div>
+
+    <section id="about">
+      <h2><span class="n">01</span>About</h2>
+      <p class="lede">I joined BPPT (now BRIN) in 2019 and hold a Master of Engineering in Informatics (Smart Systems) from Institut Teknologi Bandung (2026). As a team member I have contributed to a tsunami detection buoy, AIS for fishermen, EV fast-charging stations, and IoT monitoring of aids to navigation.</p>
+      <p class="lede">My recent work covers deep learning for radiographic image classification, blockchain-based traceability on edge devices, and LoRaWAN link-quality prediction for proactive communication, the topic of my master's thesis.</p>
+    </section>
+
+    <section id="research">
+      <h2><span class="n">02</span>Research interests</h2>
+      <div class="grid2">
+        <article class="card">
+          <span class="k">Current</span>
+          <h3>IoT and LoRaWAN for maritime infrastructure</h3>
+          <p>Predicting LoRaWAN link quality on edge devices from channel history and weather data, so networks serving aids to navigation can adapt before a link degrades.</p>
+        </article>
+        <article class="card">
+          <span class="k">Current</span>
+          <h3>Applied and explainable deep learning</h3>
+          <p>Classifying bone abnormalities in radiographs, with attention modules and Grad-CAM to show what the model looks at.</p>
+        </article>
+        <article class="card">
+          <span class="k">Current</span>
+          <h3>Data integrity on edge devices</h3>
+          <p>Blockchain-based supply-chain traceability running on edge hardware, and API governance and data contracts for integrity across systems.</p>
+        </article>
+        <article class="card">
+          <span class="tag">Next</span>
+          <h3>Post-quantum cryptography for constrained devices</h3>
+          <p>Bringing standardised post-quantum algorithms such as ML-KEM and ML-DSA to microcontroller-class IoT devices and the gateways that connect them.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="publications">
+      <h2><span class="n">03</span>Publications</h2>
+      <p class="muted small" style="margin:-12px 0 18px"><span class="star">★</span> selected · full and current list on <a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0009-0009-6527-0427">ORCID</a></p>
+      <ol class="pubs" reversed>
+        <li>
+          <div class="yr">2026</div>
+          <div>
+            <p class="pt">Temporal Channel Memory versus Weather Data in Edge-Based LoRaWAN Proactive Communication for Tropical Maritime Navigation</p>
+            <p class="pa"><b>F. A. Majid</b>, F. F. Lubis</p>
+            <p class="pv">JOIV: International Journal on Informatics Visualization</p>
+            <p class="pl"><span class="badge wip">In press</span></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2026</div>
+          <div>
+            <p class="pt">Data Contract Management and API Governance as Proposed Enablers of Cross-System Data Integrity: A Documentary Case Study in Digital Logistics Platforms</p>
+            <p class="pa"><b>F. A. Majid</b>*, Y. Putra, F. Firmansyah, L. P. Yulianti, K. Surendro</p>
+            <p class="pv">International Journal of Information Systems and Change Management (Inderscience)</p>
+            <p class="pl"><span class="badge wip">In press</span><span class="muted">* corresponding author</span></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="pt"><span class="star">★</span> Bone Abnormality Classification using Deep Learning on Radiographic Images</p>
+            <p class="pa"><b>F. A. Majid</b>, A. I. Nurwidya, R. Firdaus, Riyanto, P. L. Widati, A. Astasari, R. Febryarto, S. H. Supangkat, D. W. Anggara</p>
+            <p class="pv">2025 International Conference on ICT for Smart Society (ICISS), IEEE, pp. 1–6</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICISS66954.2025.11389575">doi:10.1109/ICISS66954.2025.11389575</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="pt"><span class="star">★</span> Blockchain-Based Traceability System on Edge Devices for Agriculture Supply Chain Monitoring</p>
+            <p class="pa">C. W. Purnaadi, A. A. N. A. Kusuma, T. Agastani, I. P. A. Yogiswara, <b>F. A. Majid</b>, et al.</p>
+            <p class="pv">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 91–96</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350183">doi:10.1109/ICRAMET67419.2025.11350183</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="pt"><span class="star">★</span> Performance Assessment of LoRa Propagation Models Based on Seaport Field Measurements</p>
+            <p class="pa">A. A. Rasyiid, A. Kurnianto, <b>F. A. Majid</b>, L. L. Jannah, et al.</p>
+            <p class="pv">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 79–84</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350060">doi:10.1109/ICRAMET67419.2025.11350060</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2025</div>
+          <div>
+            <p class="pt"><span class="star">★</span> An Explainable Deep Learning Framework for Diagnostic Imaging: Enhancing Bone Abnormality Detection with SE Attention and Grad-CAM</p>
+            <p class="pa">Riyanto, A. I. Nurwidya, <b>F. A. Majid</b>, R. Firdaus</p>
+            <p class="pv">SSRN</p>
+            <p class="pl"><span class="badge">Preprint</span><a href="https://doi.org/10.2139/ssrn.5810766">doi:10.2139/ssrn.5810766</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2024</div>
+          <div>
+            <p class="pt">Development of Insulation Test System on DC Electric Vehicle Charging Station</p>
+            <p class="pa">K. Fauziah, J. Nathaniel, E. R. Priandana, A. I. Nurwidya, P. L. Widati, <b>F. A. Majid</b>, A. Sarotama, Riza</p>
+            <p class="pv">AIP Conference Proceedings 3069(1), 020126</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1063/5.0205767">doi:10.1063/5.0205767</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2024</div>
+          <div>
+            <p class="pt">Chicken Meat and Beef Identification in UV-Vis Absorbance Spectrum by Applying Savitzky-Golay Method</p>
+            <p class="pa">M. F. Dewi, Y. Prihhapso, L. Setianingrum, M. Hamidah, M. Y. Firdaus, A. I. Nurwidya, T. Pramudya, <b>F. A. Majid</b>, et al.</p>
+            <p class="pv">Journal of Physics: Conference Series 2733(1), 012001</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1088/1742-6596/2733/1/012001">doi:10.1088/1742-6596/2733/1/012001</a></p>
+          </div>
+        </li>
+        <li>
+          <div class="yr">2023</div>
+          <div>
+            <p class="pt">Development of Mobile Biosensor Reader for Wearable Sweat Glucose Biosensor Application</p>
+            <p class="pa">P. Busono, R. Febryarto, R. A. Ma'arif, I. M. Astawa, I. P. A. Yogiswara, S. Karim, <b>F. A. Majid</b>, et al.</p>
+            <p class="pv">Journal of Physics: Conference Series 2596(1), 012031</p>
+            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1088/1742-6596/2596/1/012031">doi:10.1088/1742-6596/2596/1/012031</a></p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section id="projects">
+      <h2><span class="n">04</span>Research projects</h2>
+      <p class="muted small" style="margin:-12px 0 18px">Team member unless stated otherwise.</p>
+      <ol class="tl" reversed>
+        <li><div class="when">2024–2026</div><div><h3>Edge-based LoRaWAN SNR prediction for aids-to-navigation infrastructure</h3><p>Master's thesis, Institut Teknologi Bandung · BRIN study assignment</p></div></li>
+        <li><div class="when">2025</div><div><h3>Blockchain and IoT traceability for food and agriculture supply chains</h3><p>Upgradeable smart contracts on edge devices · Partner: PT Jamur Cikuda Nusantara</p></div></li>
+        <li><div class="when">2025</div><div><h3>IoT monitoring of aids to navigation</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div></li>
+        <li><div class="when">2025</div><div><h3>e-Navigation for smart-port maritime safety</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div></li>
+        <li><div class="when">2023–2025</div><div><h3>Mobile reader for a wearable sweat-glucose biosensor</h3><p>Funded by RIIM (BRIN research and innovation grant)</p></div></li>
+        <li><div class="when">2023</div><div><h3>Halal meat identification with UV-Vis spectroscopy</h3><p>Savitzky–Golay filtering of absorbance spectra</p></div></li>
+        <li><div class="when">2022–2024</div><div><h3>50 kW DC fast-charging system and HMI for electric vehicles</h3><p>Partner: PT IMS</p></div></li>
+        <li><div class="when">2022</div><div><h3>EV charging station and charging management system</h3><p>Partner: PT IMS</p></div></li>
+        <li><div class="when">2022</div><div><h3>Direct Digital Radiography for medical imaging</h3><p>Partners: Universitas Gadjah Mada, PT Madeena</p></div></li>
+        <li><div class="when">2019–2023</div><div><h3>Fishing-ground information broadcast over AIS Class B</h3><p>Partner: PT Navicom</p></div></li>
+        <li><div class="when">2019–2022</div><div><h3>Tsunami detection buoy for the Indonesia Tsunami Early Warning System</h3><p>National Strategic Project · Partner: PT PAL</p></div></li>
+      </ol>
+    </section>
+
+    <section id="ip">
+      <h2><span class="n">05</span>Intellectual property</h2>
+      <p class="lede">27 records as a member of the inventor or author team; 15 are registered.</p>
+      <div class="ip">
+        <div class="card"><b>14</b><p>Patents</p></div>
+        <div class="card"><b>11</b><p>Copyrights (software, dataset)</p></div>
+        <div class="card"><b>2</b><p>Industrial designs</p></div>
+      </div>
+      <details>
+        <summary>Registered and selected records</summary>
+        <table>
+          <thead><tr><th>Type</th><th>Title</th><th>Number</th></tr></thead>
+          <tbody>
+            <tr><td>Patent</td><td>Edge-device system and CNN-based method for arrhythmia classification and heart-disease prediction</td><td>filed 2024</td></tr>
+            <tr><td>Patent</td><td>AI-based wearable telemedicine system for continuous monitoring, early detection and diagnosis of heart disease</td><td>filed 2023</td></tr>
+            <tr><td>Patent</td><td>AIS signal booster using a Yagi antenna and LNA</td><td>IDP000106041</td></tr>
+            <tr><td>Patent</td><td>Navigation-buoy condition monitor with lantern light-intensity sensor</td><td>IDP000099725</td></tr>
+            <tr><td>Patent</td><td>Fish message on an AIS Class B transceiver</td><td>IDP000098888</td></tr>
+            <tr><td>Design</td><td>Smart buoy lantern</td><td>IDD000087285</td></tr>
+            <tr><td>Copyright</td><td>Mush Trace — food and agriculture supply-chain app with blockchain smart contracts and IoT</td><td>000973190</td></tr>
+            <tr><td>Copyright</td><td>Firmware for a smart buoy lantern using LoRaWAN</td><td>000941164</td></tr>
+            <tr><td>Copyright</td><td>Kardiolins EK12L ECG dashboard</td><td>001028069</td></tr>
+            <tr><td>Copyright</td><td>Light-spectrum characteristics of meat (reflectance dataset)</td><td>000556678</td></tr>
+            <tr><td>Copyright</td><td>SMART-DDR website for bone and fracture classification</td><td>000422920</td></tr>
+            <tr><td>Copyright</td><td>SisMonSBNP v1.0 — aids-to-navigation monitoring</td><td>000519422</td></tr>
+            <tr><td>Copyright</td><td>SisMonEKG1L — single-lead ECG monitoring</td><td>000665589</td></tr>
+            <tr><td>Copyright</td><td>TEWS Mobile — InaBuoy configuration and monitoring over Bluetooth Low Energy</td><td>000524360</td></tr>
+            <tr><td>Copyright</td><td>MyHealthy v1.0</td><td>000566109</td></tr>
+            <tr><td>Copyright</td><td>SONIK DC Charging Proxy</td><td>000422965</td></tr>
+            <tr><td>Copyright</td><td>Ocean Bottom Unit simulator for testing the Ina-Buoy tsunami detection system</td><td>000385956</td></tr>
+          </tbody>
+        </table>
+      </details>
+    </section>
+
+    <section id="cv">
+      <h2><span class="n">06</span>Education and appointments</h2>
+      <div class="grid2">
+        <div>
+          <h3 style="margin-bottom:12px" class="muted small">EDUCATION</h3>
+          <ol class="tl" reversed>
+            <li><div class="when">2024–2026</div><div><h3>M.T., Informatics (Smart Systems)</h3><p>Institut Teknologi Bandung. Thesis: temporal channel memory and weather data for LoRaWAN SNR prediction in edge-based proactive communication for aids to navigation. Advisor: Dr. Fetty Fitriyanti Lubis.</p></div></li>
+            <li><div class="when">2022</div><div><h3>S.Kom., Informatics</h3><p>Universitas Mercu Buana. Thesis: image transmission over a satellite link for the Merah-Putih tsunami buoy.</p></div></li>
+            <li><div class="when">2018</div><div><h3>A.Md., Computer Engineering</h3><p>IPB University. Final project: contactless toll-gate payment using visible light communication.</p></div></li>
+          </ol>
+        </div>
+        <div>
+          <h3 style="margin-bottom:12px" class="muted small">APPOINTMENTS</h3>
+          <ol class="tl" reversed>
+            <li><div class="when">2025–2026</div><div><h3>Study assignment, M.T. programme</h3><p>BRIN, on leave for graduate study at ITB</p></div></li>
+            <li><div class="when">2024–2025</div><div><h3>Engineer (Perekayasa Ahli Pertama)</h3><p>Research Center for Electronics, BRIN</p></div></li>
+            <li><div class="when">2020–2024</div><div><h3>Research and Engineering Technician</h3><p>Research Center for Electronics, BRIN</p></div></li>
+            <li><div class="when">2019–2020</div><div><h3>Research and Engineering Technician</h3><p>Center for Electronics Technology, BPPT (now BRIN)</p></div></li>
+            <li><div class="when">2018–2019</div><div><h3>Software Developer</h3><p>PT Penerbit Erlangga</p></div></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2><span class="n">07</span>Contact</h2>
+      <div class="contact">
+        <p class="lede">Open to collaboration on IoT security, edge AI, and post-quantum cryptography for constrained devices.</p>
+        <dl>
+          <dt>Email</dt><dd><a href="mailto:faiz007@brin.go.id">faiz007@brin.go.id</a></dd>
+          <dt>Affiliation</dt><dd>Research Center for Electronics, National Research and Innovation Agency (BRIN), Indonesia</dd>
+          <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0009-6527-0427">0009-0009-6527-0427</a></dd>
+          <dt>Scopus ID</dt><dd><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000">58684728000</a></dd>
+        </dl>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© <span id="y">2026</span> Faizurrahman 'Allam Majid</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var root = document.documentElement, key = "theme";
+    var saved = localStorage.getItem(key);
+    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+    if (dark) root.setAttribute("data-theme", "dark");
+    document.getElementById("theme").addEventListener("click", function () {
+      var on = root.getAttribute("data-theme") === "dark";
+      if (on) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+      localStorage.setItem(key, on ? "light" : "dark");
+    });
+    document.getElementById("y").textContent = new Date().getFullYear();
+  })();
+</script>
+</body>
+</html>
