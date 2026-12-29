@@ -65,423 +65,682 @@
  }
 }
 </script>
+<meta name="theme-color" content="#0f2440">
+<link rel="preload" href="fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/source-sans-3.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  /* Set the theme before first paint so the page does not flash. */
+  (function () {
+    var t = null;
+    try { t = localStorage.getItem("theme"); } catch (e) {}
+    if (t ? t === "dark" : matchMedia("(prefers-color-scheme: dark)").matches) document.documentElement.dataset.theme = "dark";
+    document.documentElement.classList.add("js");
+  })();
+</script>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231f3a5f'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23fff' text-anchor='middle'%3EFM%3C/text%3E%3C/svg%3E">
 <style>
+  @font-face { font-family: "Schibsted Grotesk"; src: url(fonts/schibsted-grotesk.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+  @font-face { font-family: "Source Sans 3"; src: url(fonts/source-sans-3.woff2) format("woff2"); font-weight: 200 900; font-display: swap; }
+  /* Fallback tuned to Source Sans widths so text does not jump when the font arrives */
+  @font-face { font-family: "Body fallback"; src: local("Arial"), local("Liberation Sans"); size-adjust: 93%; ascent-override: 110%; descent-override: 43%; line-gap-override: 0%; }
+
   :root {
-    --paper: #fbfaf7;
-    --panel: #ffffff;
-    --ink: #1b2430;
-    --muted: #5b6573;
-    --faint: #8a929c;
-    --rule: #e4e1da;
-    --accent: #1f3a5f;
-    --accent-soft: #e8eef6;
-    --mark: #b4542a;
-    --serif: "Iowan Old Style", "Source Serif Pro", "Source Serif 4", Charter, "Bitstream Charter", Georgia, serif;
-    --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    --mono: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --paper: #f8f6f1; --ink: #1d232b; --muted: #515a65; --rule: #d8d5cc; --tint: #ebeae6;
+    --accent: #245a9c; --navy: #0f2440; --navy-rule: #33486a; --on-navy: #f4f2ec; --on-navy-soft: #b9c6d8; --sky: #8fbaf0;
+    --portrait: #cfd9e5;
+    --head: "Schibsted Grotesk", "Helvetica Neue", Arial, sans-serif;
+    --body: "Source Sans 3", "Body fallback", sans-serif;
+    --s1: .5rem; --s2: .75rem; --s3: 1rem; --s4: 1.5rem; --s5: 2rem; --s6: 3rem;
+    --section: clamp(3rem, 6.5vw, 6rem);
+    --gutter: clamp(1.25rem, 4.5vw, 4rem);
+    --nav-h: 3.75rem;
+    color-scheme: light;
   }
   [data-theme="dark"] {
-    --paper: #11161c;
-    --panel: #171d25;
-    --ink: #e6e8eb;
-    --muted: #a3acb7;
-    --faint: #7b8590;
-    --rule: #2a323c;
-    --accent: #9dbbe3;
-    --accent-soft: #1d2a3a;
-    --mark: #e39a74;
+    --paper: #12171e; --ink: #e8e9ea; --muted: #a9b2bd; --rule: #303944; --tint: #1b222c;
+    --accent: #93bbee; --navy: #0b1a30; --navy-rule: #2b3f5e; --portrait: #a9b8ca;
+    color-scheme: dark;
   }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
-  body {
-    margin: 0; background: var(--paper); color: var(--ink);
-    font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased;
-  }
-  a { color: var(--accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent); }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 1rem); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-wrap: break-word; }
+  h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; padding: 0; }
+  ul, ol { list-style: none; }
+  h1, h2, h3, h4 { font-family: var(--head); font-weight: 600; line-height: 1.25; text-wrap: balance; }
+  h2 { font-size: clamp(1.625rem, 1.35rem + 1vw, 2.125rem); line-height: 1.15; letter-spacing: -.015em; }
+  a { color: var(--accent); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .22em; text-decoration-color: color-mix(in srgb, currentColor 40%, transparent); transition: text-decoration-color .15s, color .15s, background-color .15s; }
   a:hover { text-decoration-color: currentColor; }
-  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  main:focus { outline: 0; }
+  .wrap { max-width: 82rem; margin-inline: auto; padding-inline: var(--gutter); }
+  .skip { position: absolute; left: 1rem; top: -4rem; z-index: 30; background: var(--navy); color: var(--on-navy); padding: .75rem 1rem; }
+  .skip:focus { top: .5rem; }
+  .when, .year, .stats b, .ip-no, .ip-group b, dd { font-variant-numeric: tabular-nums; }
 
-  /* nav */
-  .nav {
-    position: sticky; top: 0; z-index: 10;
-    background: color-mix(in srgb, var(--paper) 88%, transparent);
-    backdrop-filter: saturate(140%) blur(8px);
-    border-bottom: 1px solid var(--rule);
+  /* ---- navigation ---- */
+  .nav { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 1px solid var(--rule); }
+  .nav .wrap { display: flex; align-items: center; gap: .25rem; height: var(--nav-h); }
+  .brand { font: 700 1.0625rem/2.75rem var(--head); color: var(--ink); text-decoration: none; margin-right: auto; white-space: nowrap; }
+  .icon-btn, .menu-btn { height: 2.75rem; border: 0; background: none; color: var(--ink); cursor: pointer; }
+  .icon-btn { width: 2.75rem; display: grid; place-items: center; color: var(--muted); }
+  .icon-btn:hover { color: var(--accent); }
+  .menu-btn { font: 600 1rem/1 var(--body); padding: 0 0 0 .75rem; min-width: 3.75rem; text-align: right; }
+  #menu a { color: var(--ink); text-decoration: none; }
+  #menu a[aria-current] { color: var(--accent); }
+  @media (max-width: 899.98px) {
+    #menu { position: absolute; inset: 100% 0 auto; background: var(--paper); border-bottom: 1px solid var(--rule); padding: .25rem var(--gutter) 1rem; max-height: calc(100dvh - var(--nav-h)); overflow-y: auto; box-shadow: 0 18px 30px -18px rgb(10 25 45 / .35); }
+    .js #menu:not(.open) { display: none; }
+    #menu a { display: flex; align-items: center; min-height: 3rem; font: 600 1.125rem/1.2 var(--head); border-bottom: 1px solid var(--rule); }
+    #menu li:last-child a { border: 0; }
+    #menu a[aria-current] { box-shadow: inset 3px 0 var(--accent); padding-left: .875rem; }
+    html:not(.js) .nav { position: static; } html:not(.js) #menu { position: static; } html:not(.js) .nav .wrap { flex-wrap: wrap; height: auto; }
   }
-  .nav .wrap { display: flex; align-items: center; gap: 24px; height: 56px; }
-  .nav .brand { font-family: var(--serif); font-weight: 600; color: var(--ink); text-decoration: none; font-size: 17px; white-space: nowrap; }
-  .nav ul { display: flex; gap: 20px; list-style: none; margin: 0 0 0 auto; padding: 0; overflow-x: auto; scrollbar-width: none; }
-  .nav ul a { color: var(--muted); text-decoration: none; font-size: 14px; white-space: nowrap; }
-  .nav ul a:hover { color: var(--ink); }
-  .theme {
-    border: 1px solid var(--rule); background: transparent; color: var(--muted);
-    width: 34px; height: 34px; border-radius: 8px; cursor: pointer; flex: none;
-    display: grid; place-items: center;
+  @media (min-width: 900px) {
+    .menu-btn { display: none; }
+    #menu ul { display: flex; align-items: center; gap: clamp(1rem, 1.9vw, 1.875rem); margin-right: .75rem; }
+    #menu a { position: relative; display: block; line-height: 2.75rem; font-size: 1rem; }
+    #menu a:hover { color: var(--accent); }
+    #menu a:not(.nav-contact)::after { content: ""; position: absolute; inset: auto 0 .45rem; height: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .2s ease-out; }
+    #menu a[aria-current]::after { transform: scaleX(1); }
+    #menu .nav-contact { line-height: 2.5rem; padding-inline: .9rem; border: 1px solid var(--accent); color: var(--accent); border-radius: 3px; }
+    #menu .nav-contact:hover, #menu .nav-contact[aria-current] { background: var(--accent); color: var(--paper); }
   }
-  .theme:hover { color: var(--ink); }
 
-  /* hero */
-  .hero { padding: 64px 0 40px; display: grid; grid-template-columns: 1fr 220px; gap: 48px; align-items: start; }
-  .eyebrow { font: 500 12px/1 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mark); margin: 0 0 16px; }
-  h1 { font: 600 44px/1.12 var(--serif); margin: 0 0 14px; letter-spacing: -.01em; }
-  .role { font-size: 18px; color: var(--muted); margin: 0 0 22px; max-width: 560px; }
-  .role strong { color: var(--ink); font-weight: 600; }
-  .ids { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
-  .ids a {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 11px;
-    border: 1px solid var(--rule); border-radius: 999px; background: var(--panel);
-    color: var(--ink); text-decoration: none; font-size: 13.5px;
+  /* ---- hero ---- */
+  .hero, .contact { background: var(--navy); color: var(--on-navy); }
+  .hero a, .contact a { color: inherit; }
+  .hero :focus-visible, .contact :focus-visible { outline-color: var(--sky); }
+  .hero .wrap { position: relative; padding-block: 1.75rem 2rem; }
+  .kicker { color: var(--sky); font-weight: 600; }
+  .portrait { background: var(--portrait); overflow: hidden; }
+  .portrait img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 8%; mix-blend-mode: multiply; }
+  h1 { font-size: clamp(2.125rem, 1.35rem + 3.4vw, 4.25rem); font-weight: 700; line-height: 1.04; letter-spacing: -.025em; }
+  .role { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.45; color: var(--on-navy-soft); max-width: 36rem; margin-top: var(--s3); }
+  .role strong { color: var(--on-navy); font-weight: 600; }
+  .focus { margin-top: var(--s4); border-top: 1px solid var(--navy-rule); }
+  .focus li { border-bottom: 1px solid var(--navy-rule); }
+  .focus a { display: flex; align-items: center; min-height: 2.75rem; padding-block: .4rem; line-height: 1.3; font-weight: 600; text-decoration: none; }
+  .focus a:hover { color: var(--sky); }
+  .hero-links { margin-top: var(--s4); }
+  .mail { display: inline-flex; align-items: center; min-height: 2.875rem; padding-inline: 1.125rem; background: var(--on-navy); font-weight: 600; text-decoration: none; border-radius: 3px; }
+  .hero .mail, .contact .mail { color: #0f2440; }
+  .mail:hover { background: var(--sky); }
+  .hero-links ul { display: flex; flex-wrap: wrap; column-gap: 1.375rem; margin-top: var(--s1); }
+  .hero-links li a { display: block; line-height: 2.75rem; }
+  .hero-links li a:hover { color: var(--sky); }
+  @media (max-width: 699.98px) {
+    /* Small portrait beside the name line keeps the hero to roughly one screen */
+    .portrait { position: absolute; top: 1.75rem; right: var(--gutter); width: 5rem; height: 5.75rem; }
+    .kicker { min-height: 5.75rem; padding-right: 6.5rem; display: flex; align-items: flex-end; line-height: 1.3; margin-bottom: var(--s3); }
   }
-  .ids a:hover { border-color: var(--accent); color: var(--accent); }
-  .ids .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); opacity: .7; }
-  .photo { margin: 0; }
-  .photo img { width: 100%; height: auto; aspect-ratio: 4/5; object-fit: cover; object-position: center 15%; border-radius: 10px; display: block; border: 1px solid var(--rule); }
-  .photo figcaption { font-size: 12.5px; color: var(--faint); margin-top: 8px; }
-
-  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); margin-bottom: 8px; }
-  .stats div { padding: 18px 0; }
-  .stats div + div { padding-left: 20px; border-left: 1px solid var(--rule); }
-  .stats b { display: block; font: 600 28px/1.1 var(--serif); }
-  .stats span { font-size: 13px; color: var(--muted); }
-
-  /* sections */
-  section { padding: 48px 0 8px; }
-  h2 {
-    font: 600 26px/1.2 var(--serif); margin: 0 0 24px;
-    display: flex; align-items: baseline; gap: 12px;
+  @media (min-width: 700px) {
+    .hero .wrap { display: grid; grid-template-columns: minmax(0, 1fr) clamp(15rem, 33vw, 24rem); gap: clamp(2rem, 5vw, 5rem); padding-block: 0; }
+    .hero-text { padding-block: clamp(2.5rem, 5vw, 4.75rem); align-self: center; }
+    .portrait { position: relative; }
+    .portrait picture { position: absolute; inset: 10% 0 0; }
+    .portrait img { object-position: 50% 0; }
+    .kicker { margin-bottom: var(--s2); }
   }
-  h2 .n { font: 500 12px/1 var(--mono); color: var(--faint); letter-spacing: .06em; }
-  h3 { font: 600 17px/1.35 var(--sans); margin: 0 0 6px; }
-  .lede { font-size: 17.5px; max-width: 720px; margin: 0 0 14px; }
-  .muted { color: var(--muted); }
-  .small { font-size: 14px; }
-
-  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-  .card { background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: 20px 22px; }
-  .card p { margin: 0; color: var(--muted); font-size: 15px; }
-  .tag { display: inline-block; font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--mark); border: 1px solid color-mix(in srgb, var(--mark) 40%, transparent); border-radius: 4px; padding: 4px 6px; margin-bottom: 10px; }
-  .card .k { font: 500 11px/1 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); display: block; margin-bottom: 10px; }
-
-  /* publications */
-  .pubs { list-style: none; margin: 0; padding: 0; }
-  .pubs li { display: grid; grid-template-columns: 64px 1fr; gap: 16px; padding: 16px 0; border-top: 1px solid var(--rule); }
-  .pubs li:last-child { border-bottom: 1px solid var(--rule); }
-  .yr { font: 500 14px/1.6 var(--mono); color: var(--faint); }
-  .pt { font-weight: 600; margin: 0 0 3px; line-height: 1.45; }
-  .pa { margin: 0; color: var(--muted); font-size: 14.5px; }
-  .pa b { color: var(--ink); font-weight: 600; }
-  .pv { margin: 2px 0 0; font-size: 14.5px; font-style: italic; color: var(--muted); }
-  .pl { margin: 6px 0 0; font-size: 13.5px; display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
-  .badge { font: 500 11px/1 var(--mono); padding: 4px 7px; border-radius: 4px; background: var(--accent-soft); color: var(--accent); letter-spacing: .03em; }
-  .badge.wip { background: transparent; border: 1px dashed var(--faint); color: var(--muted); }
-  .star { color: var(--mark); font-size: 12px; }
-
-  /* tables / timelines */
-  .tl { list-style: none; margin: 0; padding: 0; }
-  .tl li { display: grid; grid-template-columns: 120px 1fr; gap: 20px; padding: 14px 0; border-top: 1px solid var(--rule); }
-  .tl li:last-child { border-bottom: 1px solid var(--rule); }
-  .tl .when { font: 500 13.5px/1.6 var(--mono); color: var(--faint); }
-  .tl p { margin: 2px 0 0; color: var(--muted); font-size: 14.5px; }
-
-  .ip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 20px; }
-  .ip .card b { font: 600 30px/1 var(--serif); display: block; margin-bottom: 6px; color: var(--ink); }
-  details { border: 1px solid var(--rule); border-radius: 10px; background: var(--panel); }
-  summary { cursor: pointer; padding: 14px 20px; font-weight: 600; font-size: 15px; list-style: none; display: flex; justify-content: space-between; }
-  summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; color: var(--faint); font-family: var(--mono); }
-  details[open] summary::after { content: "−"; }
-  details table { width: 100%; border-collapse: collapse; font-size: 14px; }
-  details th, details td { text-align: left; padding: 10px 20px; border-top: 1px solid var(--rule); vertical-align: top; }
-  details th { font: 500 11px/1.4 var(--mono); letter-spacing: .05em; text-transform: uppercase; color: var(--faint); }
-  details td:last-child { font-family: var(--mono); font-size: 13px; color: var(--muted); white-space: nowrap; }
-
-  .contact { display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: start; }
-  .contact dl { margin: 0; display: grid; grid-template-columns: 130px 1fr; row-gap: 10px; font-size: 15px; }
-  .contact dt { color: var(--faint); font: 500 12px/1.9 var(--mono); text-transform: uppercase; letter-spacing: .05em; }
-  .contact dd { margin: 0; }
-
-  footer { margin-top: 64px; padding: 24px 0 40px; border-top: 1px solid var(--rule); font-size: 13px; color: var(--faint); }
-  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-
-  @media (max-width: 760px) {
-    .hero { grid-template-columns: 1fr; gap: 28px; padding-top: 36px; }
-    .photo { max-width: 200px; order: -1; }
-    h1 { font-size: 34px; }
-    .stats { grid-template-columns: repeat(2, 1fr); }
-    .stats div:nth-child(3) { padding-left: 0; border-left: 0; }
-    .stats div:nth-child(n+3) { border-top: 1px solid var(--rule); }
-    .grid2, .ip, .contact { grid-template-columns: 1fr; }
-    .tl li, .pubs li { grid-template-columns: 1fr; gap: 4px; }
-    .nav ul { display: none; }
-    .nav .theme { margin-left: auto; }
-    details td:last-child { white-space: normal; }
+  @media (min-width: 1100px) {
+    .portrait picture { inset: 0; }
+    .focus { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s5); margin-top: var(--s5); }
+    .focus a { min-height: 3.25rem; }
+    .hero-links { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.75rem; }
+    .hero-links ul { margin: 0; }
   }
+
+  /* ---- figures at a glance ---- */
+  .stats { display: grid; grid-template-columns: 1fr 1fr; border-bottom: 1px solid var(--rule); }
+  .stats li { padding-block: 1rem; line-height: 1.3; color: var(--muted); }
+  .stats li:nth-child(odd) { padding-right: 1rem; }
+  .stats li:nth-child(even) { padding-left: 1rem; border-left: 1px solid var(--rule); }
+  .stats li:nth-child(n+3) { border-top: 1px solid var(--rule); }
+  .stats b { display: block; font: 600 clamp(2.25rem, 1.6rem + 2.4vw, 3.75rem)/1 var(--head); letter-spacing: -.02em; color: var(--ink); margin-bottom: .3rem; }
+  .stats span { display: block; }
+  @media (min-width: 700px) {
+    .stats { grid-template-columns: repeat(4, auto); justify-content: space-between; column-gap: 1.5rem; }
+    .stats li, .stats li:nth-child(n) { border: 0; padding: 1.75rem 0; max-width: 8.5rem; }
+  }
+
+  @media (min-width: 1100px) { .stats li, .stats li:nth-child(n) { max-width: 13.5rem; } }
+
+  /* ---- sections ---- */
+  section { padding-top: var(--section); scroll-margin-top: calc(var(--section) * -.6); }
+  .section-head p { color: var(--muted); margin-top: var(--s1); max-width: 34rem; }
+  section > h2, .section-head { margin-bottom: var(--s4); }
+  @media (min-width: 1024px) {
+    section:not(.stacked, .contact) { display: grid; grid-template-columns: 15.5rem minmax(0, 1fr); column-gap: clamp(2.5rem, 5vw, 5.5rem); align-items: start; }
+    section:not(.stacked, .contact) > h2, section:not(.stacked, .contact) > .section-head { position: sticky; top: calc(var(--nav-h) + 1.75rem); margin: 0; }
+    .stacked > h2, .stacked > .section-head { margin-bottom: var(--s5); }
+  }
+
+  .lead { font: 500 clamp(1.1875rem, 1.05rem + .65vw, 1.5625rem)/1.45 var(--head); letter-spacing: -.008em; text-wrap: pretty; }
+  .about p + p { margin-top: var(--s3); color: var(--muted); max-width: 40rem; }
+  .about .lead { max-width: 47rem; }
+  @media (min-width: 1024px) { h2#h-about { line-height: 1.3; } }
+
+  /* ---- research topics ---- */
+  .topics { display: grid; gap: var(--s5) clamp(1.5rem, 3.5vw, 3.5rem); }
+  @media (min-width: 640px) { .topics { grid-template-columns: 1fr 1fr; row-gap: var(--s6); } }
+  .topic { scroll-margin-top: calc(var(--nav-h) + 1.25rem); }
+  .topic h3 { font-size: 1.25rem; margin-top: var(--s3); }
+  .topic p { color: var(--muted); margin-top: .4rem; max-width: 34rem; }
+  .topic .stage { display: flex; align-items: center; gap: .5rem; font-weight: 600; color: var(--ink); margin-top: var(--s1); }
+  .stage::before { content: ""; width: .6rem; height: .6rem; border-radius: 50%; background: var(--accent); border: 2px solid var(--accent); }
+  .topic-next .stage::before { background: none; }
+  .fig { display: block; width: 100%; height: clamp(5rem, 9vw, 7.5rem); background: var(--tint); }
+  .topic-next .fig { background: none; box-shadow: inset 0 0 0 1px var(--rule); }
+  .ln { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+  .hot { stroke: var(--accent); stroke-width: 2.25; }
+  .cells { fill: var(--accent); }
+  .pts { fill: var(--muted); }
+  .hotpt { fill: var(--accent); }
+  .dash { stroke-dasharray: 5 4; }
+
+  /* ---- publications ---- */
+  .year-group { display: grid; border-top: 1px solid var(--rule); padding-block: 1.25rem 1.75rem; }
+  .year-group:first-child { border-top-color: var(--ink); }
+  .year { font-size: 1.375rem; color: var(--accent); letter-spacing: -.01em; }
+  .pub { scroll-margin-top: calc(var(--nav-h) + 1.25rem); margin-top: .875rem; }
+  .pub + .pub { margin-top: 1.625rem; }
+  .pub h4 { font-size: clamp(1.125rem, 1.05rem + .35vw, 1.3125rem); line-height: 1.32; letter-spacing: -.006em; max-width: 46rem; text-wrap: pretty; }
+  .pub:target h4 { color: var(--accent); }
+  .authors { margin-top: .4rem; color: var(--muted); max-width: 46rem; }
+  .authors b { color: var(--ink); font-weight: 600; white-space: nowrap; }
+  .venue { font-weight: 500; max-width: 46rem; line-height: 1.45; margin-top: .15rem; }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1.125rem; color: var(--muted); line-height: 1.4; margin-top: .3rem; }
+  .meta a { padding-block: .6rem; overflow-wrap: anywhere; }
+  .meta > span { padding-block: .3rem; }
+  .status, .selected { font-weight: 600; color: var(--ink); }
+  .status-open { color: var(--muted); font-weight: 600; }
+  .selected { color: var(--accent); display: inline-flex; align-items: center; gap: .4rem; }
+  .selected::before { content: ""; width: .5rem; height: .5rem; background: currentColor; transform: rotate(45deg) scale(.85); }
+  @media (min-width: 700px) {
+    .year-group { grid-template-columns: 5.5rem minmax(0, 1fr); padding-block: 1.5rem 1.75rem; }
+    .pub:first-child { margin-top: 0; }
+    .year { position: sticky; top: calc(var(--nav-h) + 1.5rem); align-self: start; }
+  }
+
+  /* ---- projects: bars sit on a shared 2019–2026 axis ---- */
+  .project { padding-block: .8rem; }
+  .project:first-child { padding-top: 0; }
+  .project h3 { font-size: 1.125rem; line-height: 1.3; }
+  .what p { color: var(--muted); margin-top: .15rem; line-height: 1.45; }
+  .when { font-weight: 600; color: var(--accent); line-height: 1.45; white-space: nowrap; }
+  .track, .ticks > div { display: grid; grid-template-columns: repeat(8, 1fr); }
+  .track { height: 4px; background: var(--tint); margin-top: .7rem; }
+  .track i { background: var(--accent); }
+  .ticks { display: none; }
+  @media (min-width: 900px) {
+    .project, .ticks { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr) minmax(20rem, 38%); column-gap: var(--s5); }
+    .ticks > div { grid-column: 3; color: var(--muted); padding-bottom: .5rem; }
+    .project, .project:first-child { align-items: center; padding-block: 1rem; border-top: 1px solid var(--rule); }
+    .when { align-self: start; }
+    .track { height: 100%; min-height: 2.75rem; margin: 0; align-items: center; background: repeating-linear-gradient(90deg, var(--rule) 0 1px, transparent 1px 12.5%); }
+    .track i { height: .625rem; }
+    .project:hover h3 { color: var(--accent); }
+  }
+
+  /* ---- intellectual property ---- */
+  .ip-group { border-top: 1px solid var(--rule); padding-block: 1.25rem 1.5rem; }
+  .ip-group:first-child { border-top-color: var(--ink); }
+  .ip-group h3 { display: flex; align-items: baseline; gap: .75rem; font-size: 1.125rem; }
+  .ip-group h3 b { font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3.25rem); font-weight: 600; letter-spacing: -.04em; line-height: 1; }
+  .ip-group small { font: 400 1rem/1.3 var(--body); color: var(--muted); }
+  .ip-count { color: var(--muted); margin-top: .25rem; }
+  .ip-list li { padding-block: .6rem; border-top: 1px solid var(--rule); line-height: 1.4; }
+  .ip-list li:first-child { border-top: 0; }
+  .ip-title { display: block; text-wrap: pretty; }
+  .ip-no { display: block; color: var(--muted); }
+  @media (min-width: 640px) {
+    .ip-list li { display: grid; grid-template-columns: minmax(0, 1fr) 7.5rem; gap: 1.5rem; }
+    .ip-no { text-align: right; }
+  }
+  @media (min-width: 768px) {
+    .ip-group { display: grid; grid-template-columns: 10.5rem minmax(0, 1fr); gap: 2rem; }
+    .ip-group h3 { display: block; }
+    .ip-group h3 b { display: block; margin-bottom: .35rem; }
+    .ip-group small { display: block; }
+    .ip-count { margin: 0; }
+  }
+
+  /* ---- education and appointments ---- */
+  .cv { display: grid; gap: var(--s6); }
+  .cv h3 { font-size: 1.25rem; padding-bottom: .75rem; border-bottom: 1px solid var(--ink); }
+  .cv h4 { font-size: 1.125rem; line-height: 1.3; }
+  .org { line-height: 1.45; margin-top: .1rem; }
+  .note { color: var(--muted); margin-top: .35rem; max-width: 36rem; line-height: 1.5; }
+  .edu li { padding-block: 1.125rem; border-bottom: 1px solid var(--rule); }
+  .edu li:last-child { border: 0; padding-bottom: 0; }
+  .jobs { padding-top: 1.125rem; }
+  .jobs li { position: relative; padding: 0 0 1.375rem 1.625rem; }
+  .jobs li::before { content: ""; position: absolute; left: 0; top: .5rem; width: .6875rem; height: .6875rem; border: 2px solid var(--accent); border-radius: 50%; }
+  .jobs li:first-child::before { background: var(--accent); }
+  .jobs li:not(:last-child)::after { content: ""; position: absolute; left: calc(.34375rem - .5px); top: 1.4rem; bottom: -.3rem; width: 1px; background: var(--rule); }
+  .jobs li:last-child { padding-bottom: 0; }
+  @media (min-width: 768px) { .cv { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); } }
+
+  /* ---- contact ---- */
+  .contact { margin-top: var(--section); padding-block: clamp(2.75rem, 5.5vw, 5rem); scroll-margin-top: calc(-1rem); }
+  .contact .lead { margin-top: var(--s3); max-width: 34rem; }
+  .contact .mail { margin-top: var(--s4); }
+  .contact dl { margin-top: var(--s5); }
+  .contact dl > div { border-top: 1px solid var(--navy-rule); padding-block: .75rem; }
+  .contact dt { color: var(--on-navy-soft); }
+  .contact dd { font-weight: 600; line-height: 1.45; }
+  .contact dd a { display: inline-block; padding-block: .55rem; margin-block: -.3rem; }
+  @media (min-width: 768px) {
+    .contact .wrap { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); }
+    .contact dl { margin: 0; }
+  }
+  footer { background: var(--navy); color: var(--on-navy-soft); }
+  footer .wrap > span { display: block; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .25rem 1.5rem; padding-block: 1.25rem 1.75rem; }
+
+  /* ---- motion: only decoration moves; text is always visible ---- */
+  @media (prefers-reduced-motion: no-preference) {
+    .js .draw { stroke-dasharray: 1; stroke-dashoffset: 1; }
+    .js .seen .draw { stroke-dashoffset: 0; transition: stroke-dashoffset 1.1s ease-out; }
+    .js .seen .draw.hot { transition-delay: .5s; }
+    .js .track i { transform: scaleX(0); transform-origin: left; }
+    .js .seen .track i { transform: none; transition: transform .6s cubic-bezier(.2, .7, .2, 1); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition: none !important; }
+  }
+
+  /* ---- ultrawide: scale the whole system up rather than stretching lines ---- */
+  @media (min-width: 1800px) { html { font-size: 112.5%; } }
+  @media (min-width: 2400px) { html { font-size: 131.25%; } }
+
   @media print {
-    .nav, .theme { display: none; }
-    body { background: #fff; }
-    details { border: 0; } details > table { display: table; }
+    .nav, .skip { display: none; }
+    body, .hero, .contact, footer { background: #fff; color: #000; }
+    .kicker, .role, .role strong { color: #000; }
+    .js .draw { stroke-dashoffset: 0; } .js .track i { transform: none; }
+    .pub, .project, .topic, .ip-list li { break-inside: avoid; }
   }
 </style>
 </head>
 <body>
+<a class="skip" href="#top">Skip to content</a>
 
-<nav class="nav" aria-label="Sections">
+<header class="nav">
   <div class="wrap">
     <a class="brand" href="#top">F. A. Majid</a>
-    <ul>
-      <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
-      <li><a href="#publications">Publications</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#ip">IP</a></li>
-      <li><a href="#cv">CV</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-    <button class="theme" type="button" aria-label="Toggle dark mode" id="theme">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    <nav id="menu" aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#ip">IP</a></li>
+        <li><a href="#cv">CV</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button class="icon-btn" type="button" aria-label="Toggle dark mode" id="theme">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
     </button>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu" id="menu-btn">Menu</button>
   </div>
-</nav>
+</header>
 
-<main id="top">
-  <div class="wrap">
-    <header class="hero">
-      <div>
-        <p class="eyebrow">Researcher · BRIN, Indonesia</p>
+<main id="top" tabindex="-1">
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="kicker">Researcher · BRIN, Indonesia</p>
         <h1>Faizurrahman 'Allam Majid</h1>
-        <p class="role"><strong>Engineer-researcher</strong> at the Research Center for Electronics, National Research and Innovation Agency (BRIN). I work on IoT and LoRaWAN for maritime infrastructure, applied deep learning, and data integrity on edge devices.</p>
-        <ul class="ids">
-          <li><a href="https://orcid.org/0009-0009-6527-0427"><span class="dot"></span>ORCID</a></li>
-          <li><a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ"><span class="dot"></span>Google Scholar</a></li>
-          <li><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000"><span class="dot"></span>Scopus</a></li>
-          <li><a href="https://ieeexplore.ieee.org/author/182866238411859"><span class="dot"></span>IEEE Xplore</a></li>
-          <li><a href="https://www.linkedin.com/in/faizurrahman-allam-majid"><span class="dot"></span>LinkedIn</a></li>
-          <li><a href="mailto:faiz007@brin.go.id"><span class="dot"></span>faiz007@brin.go.id</a></li>
+        <p class="role"><strong>Engineer-researcher</strong> at the Research Center for Electronics, National Research and Innovation Agency (BRIN).</p>
+        <ul class="focus" aria-label="Focus areas">
+            <li><a href="#topic-lorawan">IoT and LoRaWAN for maritime infrastructure</a></li>
+            <li><a href="#topic-deep-learning">Applied and explainable deep learning</a></li>
+            <li><a href="#topic-data-integrity">Data integrity on edge devices</a></li>
+            <li><a href="#topic-post-quantum">Post-quantum cryptography for constrained devices</a></li>
         </ul>
+        <div class="hero-links">
+          <a class="mail" href="mailto:faiz007@brin.go.id">faiz007@brin.go.id</a>
+          <ul aria-label="Research profiles">
+            <li><a href="https://orcid.org/0009-0009-6527-0427">ORCID</a></li>
+            <li><a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ">Google Scholar</a></li>
+            <li><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000">Scopus</a></li>
+            <li><a href="https://ieeexplore.ieee.org/author/182866238411859">IEEE Xplore</a></li>
+            <li><a href="https://www.linkedin.com/in/faizurrahman-allam-majid">LinkedIn</a></li>
+          </ul>
+        </div>
       </div>
-      <figure class="photo">
-        <img src="photo.jpg" alt="Portrait of Faizurrahman 'Allam Majid" width="533" height="800">
+      <figure class="portrait">
+        <picture>
+          <source srcset="photo.webp" type="image/webp">
+          <img src="photo.jpg" alt="Portrait of Faizurrahman 'Allam Majid" width="533" height="800" fetchpriority="high">
+        </picture>
       </figure>
-    </header>
-
-    <div class="stats" aria-label="At a glance">
-      <div><b>7</b><span>published papers</span></div>
-      <div><b>2</b><span>journal papers in press</span></div>
-      <div><b>27</b><span>patents, copyrights &amp; designs</span></div>
-      <div><b>11</b><span>research projects since 2019</span></div>
     </div>
+  </div>
 
-    <section id="about">
-      <h2><span class="n">01</span>About</h2>
-      <p class="lede">I joined BPPT (now BRIN) in 2019 and hold a Master of Engineering in Informatics (Smart Systems) from Institut Teknologi Bandung (2026). As a team member I have contributed to a tsunami detection buoy, AIS for fishermen, EV fast-charging stations, and IoT monitoring of aids to navigation.</p>
-      <p class="lede">My recent work covers deep learning for radiographic image classification, blockchain-based traceability on edge devices, and LoRaWAN link-quality prediction for proactive communication, the topic of my master's thesis.</p>
-    </section>
+  <div class="wrap">
+    <ul class="stats" aria-label="At a glance">
+      <li><b>7</b> <span>published papers</span></li>
+      <li><b>2</b> <span>journal papers in press</span></li>
+      <li><b>27</b> <span>patents, copyrights &amp; designs</span></li>
+      <li><b>11</b> <span>research projects since 2019</span></li>
+    </ul>
 
-    <section id="research">
-      <h2><span class="n">02</span>Research interests</h2>
-      <div class="grid2">
-        <article class="card">
-          <span class="k">Current</span>
-          <h3>IoT and LoRaWAN for maritime infrastructure</h3>
-          <p>Predicting LoRaWAN link quality on edge devices from channel history and weather data, so networks serving aids to navigation can adapt before a link degrades.</p>
-        </article>
-        <article class="card">
-          <span class="k">Current</span>
-          <h3>Applied and explainable deep learning</h3>
-          <p>Classifying bone abnormalities in radiographs, with attention modules and Grad-CAM to show what the model looks at.</p>
-        </article>
-        <article class="card">
-          <span class="k">Current</span>
-          <h3>Data integrity on edge devices</h3>
-          <p>Blockchain-based supply-chain traceability running on edge hardware, and API governance and data contracts for integrity across systems.</p>
-        </article>
-        <article class="card">
-          <span class="tag">Next</span>
-          <h3>Post-quantum cryptography for constrained devices</h3>
-          <p>Bringing standardised post-quantum algorithms such as ML-KEM and ML-DSA to microcontroller-class IoT devices and the gateways that connect them.</p>
-        </article>
+    <section id="about" aria-labelledby="h-about">
+      <h2 id="h-about">About</h2>
+      <div class="about">
+        <p class="lead">I joined BPPT (now BRIN) in 2019 and hold a Master of Engineering in Informatics (Smart Systems) from Institut Teknologi Bandung (2026). As a team member I have contributed to a tsunami detection buoy, AIS for fishermen, EV fast-charging stations, and IoT monitoring of aids to navigation.</p>
+        <p>My recent work covers deep learning for radiographic image classification, blockchain-based traceability on edge devices, and LoRaWAN link-quality prediction for proactive communication, the topic of my master's thesis.</p>
       </div>
     </section>
 
-    <section id="publications">
-      <h2><span class="n">03</span>Publications</h2>
-      <p class="muted small" style="margin:-12px 0 18px"><span class="star">★</span> selected · full and current list on <a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0009-0009-6527-0427">ORCID</a></p>
-      <ol class="pubs" reversed>
-        <li>
-          <div class="yr">2026</div>
-          <div>
-            <p class="pt">Temporal Channel Memory versus Weather Data in Edge-Based LoRaWAN Proactive Communication for Tropical Maritime Navigation</p>
-            <p class="pa"><b>F. A. Majid</b>, F. F. Lubis</p>
-            <p class="pv">JOIV: International Journal on Informatics Visualization</p>
-            <p class="pl"><span class="badge wip">In press</span></p>
-          </div>
-        </li>
-        <li>
-          <div class="yr">2026</div>
-          <div>
-            <p class="pt">Data Contract Management and API Governance as Proposed Enablers of Cross-System Data Integrity: A Documentary Case Study in Digital Logistics Platforms</p>
-            <p class="pa"><b>F. A. Majid</b>*, Y. Putra, F. Firmansyah, L. P. Yulianti, K. Surendro</p>
-            <p class="pv">International Journal of Information Systems and Change Management (Inderscience)</p>
-            <p class="pl"><span class="badge wip">In press</span><span class="muted">* corresponding author</span></p>
-          </div>
-        </li>
-        <li id="pub-iciss2025">
-          <div class="yr">2025</div>
-          <div>
-            <p class="pt"><span class="star">★</span> Bone Abnormality Classification using Deep Learning on Radiographic Images</p>
-            <p class="pa"><b>F. A. Majid</b>, A. I. Nurwidya, R. Firdaus, Riyanto, P. L. Widati, A. Astasari, R. Febryarto, S. H. Supangkat, D. W. Anggara</p>
-            <p class="pv">2025 International Conference on ICT for Smart Society (ICISS), IEEE, pp. 1–6</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICISS66954.2025.11389575">doi:10.1109/ICISS66954.2025.11389575</a></p>
-          </div>
-        </li>
-        <li id="pub-blockchain2025">
-          <div class="yr">2025</div>
-          <div>
-            <p class="pt"><span class="star">★</span> Blockchain-Based Traceability System on Edge Devices for Agriculture Supply Chain Monitoring</p>
-            <p class="pa">C. W. Purnaadi, A. A. N. A. Kusuma, T. Agastani, I. P. A. Yogiswara, <b>F. A. Majid</b>, et al.</p>
-            <p class="pv">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 91–96</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350183">doi:10.1109/ICRAMET67419.2025.11350183</a></p>
-          </div>
-        </li>
-        <li id="pub-lora2025">
-          <div class="yr">2025</div>
-          <div>
-            <p class="pt"><span class="star">★</span> Performance Assessment of LoRa Propagation Models Based on Seaport Field Measurements</p>
-            <p class="pa">A. A. Rasyiid, A. Kurnianto, <b>F. A. Majid</b>, L. L. Jannah, et al.</p>
-            <p class="pv">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 79–84</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350060">doi:10.1109/ICRAMET67419.2025.11350060</a></p>
-          </div>
-        </li>
-        <li>
-          <div class="yr">2025</div>
-          <div>
-            <p class="pt"><span class="star">★</span> An Explainable Deep Learning Framework for Diagnostic Imaging: Enhancing Bone Abnormality Detection with SE Attention and Grad-CAM</p>
-            <p class="pa">Riyanto, A. I. Nurwidya, <b>F. A. Majid</b>, R. Firdaus</p>
-            <p class="pv">SSRN</p>
-            <p class="pl"><span class="badge">Preprint</span><a href="https://doi.org/10.2139/ssrn.5810766">doi:10.2139/ssrn.5810766</a></p>
-          </div>
-        </li>
-        <li>
-          <div class="yr">2024</div>
-          <div>
-            <p class="pt">Development of Insulation Test System on DC Electric Vehicle Charging Station</p>
-            <p class="pa">K. Fauziah, J. Nathaniel, E. R. Priandana, A. I. Nurwidya, P. L. Widati, <b>F. A. Majid</b>, A. Sarotama, Riza</p>
-            <p class="pv">AIP Conference Proceedings 3069(1), 020126</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1063/5.0205767">doi:10.1063/5.0205767</a></p>
-          </div>
-        </li>
-        <li>
-          <div class="yr">2024</div>
-          <div>
-            <p class="pt">Chicken Meat and Beef Identification in UV-Vis Absorbance Spectrum by Applying Savitzky-Golay Method</p>
-            <p class="pa">M. F. Dewi, Y. Prihhapso, L. Setianingrum, M. Hamidah, M. Y. Firdaus, A. I. Nurwidya, T. Pramudya, <b>F. A. Majid</b>, et al.</p>
-            <p class="pv">Journal of Physics: Conference Series 2733(1), 012001</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1088/1742-6596/2733/1/012001">doi:10.1088/1742-6596/2733/1/012001</a></p>
-          </div>
-        </li>
-        <li>
-          <div class="yr">2023</div>
-          <div>
-            <p class="pt">Development of Mobile Biosensor Reader for Wearable Sweat Glucose Biosensor Application</p>
-            <p class="pa">P. Busono, R. Febryarto, R. A. Ma'arif, I. M. Astawa, I. P. A. Yogiswara, S. Karim, <b>F. A. Majid</b>, et al.</p>
-            <p class="pv">Journal of Physics: Conference Series 2596(1), 012031</p>
-            <p class="pl"><span class="badge">Conference</span><a href="https://doi.org/10.1088/1742-6596/2596/1/012031">doi:10.1088/1742-6596/2596/1/012031</a></p>
-          </div>
-        </li>
-      </ol>
-    </section>
-
-    <section id="projects">
-      <h2><span class="n">04</span>Research projects</h2>
-      <p class="muted small" style="margin:-12px 0 18px">Team member unless stated otherwise.</p>
-      <ol class="tl" reversed>
-        <li><div class="when">2024–2026</div><div><h3>Edge-based LoRaWAN SNR prediction for aids-to-navigation infrastructure</h3><p>Master's thesis, Institut Teknologi Bandung · BRIN study assignment</p></div></li>
-        <li><div class="when">2025</div><div><h3>Blockchain and IoT traceability for food and agriculture supply chains</h3><p>Upgradeable smart contracts on edge devices · Partner: PT Jamur Cikuda Nusantara</p></div></li>
-        <li><div class="when">2025</div><div><h3>IoT monitoring of aids to navigation</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div></li>
-        <li><div class="when">2025</div><div><h3>e-Navigation for smart-port maritime safety</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div></li>
-        <li><div class="when">2023–2025</div><div><h3>Mobile reader for a wearable sweat-glucose biosensor</h3><p>Funded by RIIM (BRIN research and innovation grant)</p></div></li>
-        <li><div class="when">2023</div><div><h3>Halal meat identification with UV-Vis spectroscopy</h3><p>Savitzky–Golay filtering of absorbance spectra</p></div></li>
-        <li><div class="when">2022–2024</div><div><h3>50 kW DC fast-charging system and HMI for electric vehicles</h3><p>Partner: PT IMS</p></div></li>
-        <li><div class="when">2022</div><div><h3>EV charging station and charging management system</h3><p>Partner: PT IMS</p></div></li>
-        <li><div class="when">2022</div><div><h3>Direct Digital Radiography for medical imaging</h3><p>Partners: Universitas Gadjah Mada, PT Madeena</p></div></li>
-        <li><div class="when">2019–2023</div><div><h3>Fishing-ground information broadcast over AIS Class B</h3><p>Partner: PT Navicom</p></div></li>
-        <li><div class="when">2019–2022</div><div><h3>Tsunami detection buoy for the Indonesia Tsunami Early Warning System</h3><p>National Strategic Project · Partner: PT PAL</p></div></li>
-      </ol>
-    </section>
-
-    <section id="ip">
-      <h2><span class="n">05</span>Intellectual property</h2>
-      <p class="lede">27 records as a member of the inventor or author team; 15 are registered.</p>
-      <div class="ip">
-        <div class="card"><b>14</b><p>Patents</p></div>
-        <div class="card"><b>11</b><p>Copyrights (software, dataset)</p></div>
-        <div class="card"><b>2</b><p>Industrial designs</p></div>
+    <section id="research" aria-labelledby="h-research">
+      <h2 id="h-research">Research interests</h2>
+      <div class="topics">
+          <article class="topic" id="topic-lorawan">
+            <svg class="fig " viewBox="0 0 320 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><path class="ln draw" pathLength="1" d="M0 76L40 12M40 76L80 12M80 76L120 12M120 12L160 76M160 12L200 76"/><path class="ln hot draw" pathLength="1" d="M200 53.6L226.0 12M226.0 76L240 53.6M240 31.2L252.0 12M252.0 76L280 31.2M280 66.4L314.0 12M314.0 76L320 66.4"/></svg>
+            <h3>IoT and LoRaWAN for maritime infrastructure</h3>
+            <p>Predicting LoRaWAN link quality on edge devices from channel history and weather data, so networks serving aids to navigation can adapt before a link degrades.</p>
+            <p class="stage">Current</p>
+          </article>
+          <article class="topic" id="topic-deep-learning">
+            <svg class="fig " viewBox="0 0 320 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="cells"><rect x="1.0" y="2" width="15.8" height="15" opacity="0.07"/><rect x="18.8" y="2" width="15.8" height="15" opacity="0.07"/><rect x="36.6" y="2" width="15.8" height="15" opacity="0.07"/><rect x="54.4" y="2" width="15.8" height="15" opacity="0.07"/><rect x="72.2" y="2" width="15.8" height="15" opacity="0.07"/><rect x="90.0" y="2" width="15.8" height="15" opacity="0.07"/><rect x="107.8" y="2" width="15.8" height="15" opacity="0.07"/><rect x="125.6" y="2" width="15.8" height="15" opacity="0.07"/><rect x="143.4" y="2" width="15.8" height="15" opacity="0.11"/><rect x="161.2" y="2" width="15.8" height="15" opacity="0.17"/><rect x="179.0" y="2" width="15.8" height="15" opacity="0.22"/><rect x="196.8" y="2" width="15.8" height="15" opacity="0.23"/><rect x="214.6" y="2" width="15.8" height="15" opacity="0.18"/><rect x="232.4" y="2" width="15.8" height="15" opacity="0.12"/><rect x="250.2" y="2" width="15.8" height="15" opacity="0.07"/><rect x="268.0" y="2" width="15.8" height="15" opacity="0.07"/><rect x="285.8" y="2" width="15.8" height="15" opacity="0.07"/><rect x="303.6" y="2" width="15.8" height="15" opacity="0.07"/><rect x="1.0" y="19" width="15.8" height="15" opacity="0.07"/><rect x="18.8" y="19" width="15.8" height="15" opacity="0.07"/><rect x="36.6" y="19" width="15.8" height="15" opacity="0.07"/><rect x="54.4" y="19" width="15.8" height="15" opacity="0.07"/><rect x="72.2" y="19" width="15.8" height="15" opacity="0.07"/><rect x="90.0" y="19" width="15.8" height="15" opacity="0.07"/><rect x="107.8" y="19" width="15.8" height="15" opacity="0.08"/><rect x="125.6" y="19" width="15.8" height="15" opacity="0.18"/><rect x="143.4" y="19" width="15.8" height="15" opacity="0.35"/><rect x="161.2" y="19" width="15.8" height="15" opacity="0.56"/><rect x="179.0" y="19" width="15.8" height="15" opacity="0.72"/><rect x="196.8" y="19" width="15.8" height="15" opacity="0.73"/><rect x="214.6" y="19" width="15.8" height="15" opacity="0.60"/><rect x="232.4" y="19" width="15.8" height="15" opacity="0.39"/><rect x="250.2" y="19" width="15.8" height="15" opacity="0.21"/><rect x="268.0" y="19" width="15.8" height="15" opacity="0.09"/><rect x="285.8" y="19" width="15.8" height="15" opacity="0.07"/><rect x="303.6" y="19" width="15.8" height="15" opacity="0.07"/><rect x="1.0" y="36" width="15.8" height="15" opacity="0.07"/><rect x="18.8" y="36" width="15.8" height="15" opacity="0.07"/><rect x="36.6" y="36" width="15.8" height="15" opacity="0.07"/><rect x="54.4" y="36" width="15.8" height="15" opacity="0.13"/><rect x="72.2" y="36" width="15.8" height="15" opacity="0.17"/><rect x="90.0" y="36" width="15.8" height="15" opacity="0.16"/><rect x="107.8" y="36" width="15.8" height="15" opacity="0.15"/><rect x="125.6" y="36" width="15.8" height="15" opacity="0.25"/><rect x="143.4" y="36" width="15.8" height="15" opacity="0.47"/><rect x="161.2" y="36" width="15.8" height="15" opacity="0.74"/><rect x="179.0" y="36" width="15.8" height="15" opacity="0.94"/><rect x="196.8" y="36" width="15.8" height="15" opacity="0.96"/><rect x="214.6" y="36" width="15.8" height="15" opacity="0.79"/><rect x="232.4" y="36" width="15.8" height="15" opacity="0.52"/><rect x="250.2" y="36" width="15.8" height="15" opacity="0.27"/><rect x="268.0" y="36" width="15.8" height="15" opacity="0.11"/><rect x="285.8" y="36" width="15.8" height="15" opacity="0.07"/><rect x="303.6" y="36" width="15.8" height="15" opacity="0.07"/><rect x="1.0" y="53" width="15.8" height="15" opacity="0.07"/><rect x="18.8" y="53" width="15.8" height="15" opacity="0.07"/><rect x="36.6" y="53" width="15.8" height="15" opacity="0.16"/><rect x="54.4" y="53" width="15.8" height="15" opacity="0.34"/><rect x="72.2" y="53" width="15.8" height="15" opacity="0.44"/><rect x="90.0" y="53" width="15.8" height="15" opacity="0.36"/><rect x="107.8" y="53" width="15.8" height="15" opacity="0.21"/><rect x="125.6" y="53" width="15.8" height="15" opacity="0.17"/><rect x="143.4" y="53" width="15.8" height="15" opacity="0.25"/><rect x="161.2" y="53" width="15.8" height="15" opacity="0.39"/><rect x="179.0" y="53" width="15.8" height="15" opacity="0.50"/><rect x="196.8" y="53" width="15.8" height="15" opacity="0.51"/><rect x="214.6" y="53" width="15.8" height="15" opacity="0.42"/><rect x="232.4" y="53" width="15.8" height="15" opacity="0.27"/><rect x="250.2" y="53" width="15.8" height="15" opacity="0.14"/><rect x="268.0" y="53" width="15.8" height="15" opacity="0.07"/><rect x="285.8" y="53" width="15.8" height="15" opacity="0.07"/><rect x="303.6" y="53" width="15.8" height="15" opacity="0.07"/><rect x="1.0" y="70" width="15.8" height="15" opacity="0.07"/><rect x="18.8" y="70" width="15.8" height="15" opacity="0.07"/><rect x="36.6" y="70" width="15.8" height="15" opacity="0.10"/><rect x="54.4" y="70" width="15.8" height="15" opacity="0.22"/><rect x="72.2" y="70" width="15.8" height="15" opacity="0.29"/><rect x="90.0" y="70" width="15.8" height="15" opacity="0.23"/><rect x="107.8" y="70" width="15.8" height="15" opacity="0.12"/><rect x="125.6" y="70" width="15.8" height="15" opacity="0.07"/><rect x="143.4" y="70" width="15.8" height="15" opacity="0.07"/><rect x="161.2" y="70" width="15.8" height="15" opacity="0.08"/><rect x="179.0" y="70" width="15.8" height="15" opacity="0.11"/><rect x="196.8" y="70" width="15.8" height="15" opacity="0.11"/><rect x="214.6" y="70" width="15.8" height="15" opacity="0.09"/><rect x="232.4" y="70" width="15.8" height="15" opacity="0.07"/><rect x="250.2" y="70" width="15.8" height="15" opacity="0.07"/><rect x="268.0" y="70" width="15.8" height="15" opacity="0.07"/><rect x="285.8" y="70" width="15.8" height="15" opacity="0.07"/><rect x="303.6" y="70" width="15.8" height="15" opacity="0.07"/></g></svg>
+            <h3>Applied and explainable deep learning</h3>
+            <p>Classifying bone abnormalities in radiographs, with attention modules and Grad-CAM to show what the model looks at.</p>
+            <p class="stage">Current</p>
+          </article>
+          <article class="topic" id="topic-data-integrity">
+            <svg class="fig " viewBox="0 0 320 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><rect class="ln" x="8" y="22" width="44" height="44"/><path class="ln" d="M16 34h28M16 44h18"/><path class="ln hot" d="M16 54h28"/><path class="ln hot" d="M52 44h20"/><rect class="ln" x="72" y="22" width="44" height="44"/><path class="ln" d="M80 34h28M80 44h26"/><path class="ln hot" d="M80 54h28"/><path class="ln hot" d="M116 44h20"/><rect class="ln" x="136" y="22" width="44" height="44"/><path class="ln" d="M144 34h28M144 44h12"/><path class="ln hot" d="M144 54h28"/><path class="ln hot" d="M180 44h20"/><rect class="ln" x="200" y="22" width="44" height="44"/><path class="ln" d="M208 34h28M208 44h22"/><path class="ln hot" d="M208 54h28"/><path class="ln hot" d="M244 44h20"/><rect class="ln" x="264" y="22" width="44" height="44"/><path class="ln" d="M272 34h28M272 44h16"/><path class="ln hot" d="M272 54h28"/></svg>
+            <h3>Data integrity on edge devices</h3>
+            <p>Blockchain-based supply-chain traceability running on edge hardware, and API governance and data contracts for integrity across systems.</p>
+            <p class="stage">Current</p>
+          </article>
+          <article class="topic topic-next" id="topic-post-quantum">
+            <svg class="fig " viewBox="0 0 320 88" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"><g class="pts"><circle cx="2" cy="82" r="1.8"/><circle cx="32" cy="82" r="1.8"/><circle cx="62" cy="82" r="1.8"/><circle cx="92" cy="82" r="1.8"/><circle cx="122" cy="82" r="1.8"/><circle cx="152" cy="82" r="1.8"/><circle cx="182" cy="82" r="1.8"/><circle cx="212" cy="82" r="1.8"/><circle cx="242" cy="82" r="1.8"/><circle cx="272" cy="82" r="1.8"/><circle cx="302" cy="82" r="1.8"/><circle cx="13" cy="63" r="1.8"/><circle cx="43" cy="63" r="1.8"/><circle cx="73" cy="63" r="1.8"/><circle cx="103" cy="63" r="1.8"/><circle cx="133" cy="63" r="1.8"/><circle cx="163" cy="63" r="1.8"/><circle cx="193" cy="63" r="1.8"/><circle cx="223" cy="63" r="1.8"/><circle cx="253" cy="63" r="1.8"/><circle cx="283" cy="63" r="1.8"/><circle cx="313" cy="63" r="1.8"/><circle cx="24" cy="44" r="1.8"/><circle cx="54" cy="44" r="1.8"/><circle cx="84" cy="44" r="1.8"/><circle cx="114" cy="44" r="1.8"/><circle cx="144" cy="44" r="1.8"/><circle cx="174" cy="44" r="1.8"/><circle cx="204" cy="44" r="1.8"/><circle cx="234" cy="44" r="1.8"/><circle cx="264" cy="44" r="1.8"/><circle cx="294" cy="44" r="1.8"/><circle cx="5" cy="25" r="1.8"/><circle cx="35" cy="25" r="1.8"/><circle cx="65" cy="25" r="1.8"/><circle cx="95" cy="25" r="1.8"/><circle cx="125" cy="25" r="1.8"/><circle cx="155" cy="25" r="1.8"/><circle cx="185" cy="25" r="1.8"/><circle cx="215" cy="25" r="1.8"/><circle cx="245" cy="25" r="1.8"/><circle cx="275" cy="25" r="1.8"/><circle cx="305" cy="25" r="1.8"/><circle cx="16" cy="6" r="1.8"/><circle cx="46" cy="6" r="1.8"/><circle cx="76" cy="6" r="1.8"/><circle cx="106" cy="6" r="1.8"/><circle cx="136" cy="6" r="1.8"/><circle cx="166" cy="6" r="1.8"/><circle cx="196" cy="6" r="1.8"/><circle cx="226" cy="6" r="1.8"/><circle cx="256" cy="6" r="1.8"/><circle cx="286" cy="6" r="1.8"/><circle cx="316" cy="6" r="1.8"/></g><path class="ln" d="M133 63L163 63M133 63L144 44"/><path class="ln hot dash" d="M133 63L229 31"/><circle class="hotpt" cx="229" cy="31" r="4"/></svg>
+            <h3>Post-quantum cryptography for constrained devices</h3>
+            <p>Bringing standardised post-quantum algorithms such as ML-KEM and ML-DSA to microcontroller-class IoT devices and the gateways that connect them.</p>
+            <p class="stage">Next</p>
+          </article>
       </div>
-      <details>
-        <summary>Registered and selected records</summary>
-        <table>
-          <thead><tr><th>Type</th><th>Title</th><th>Number</th></tr></thead>
-          <tbody>
-            <tr><td>Patent</td><td>Edge-device system and CNN-based method for arrhythmia classification and heart-disease prediction</td><td>filed 2024</td></tr>
-            <tr><td>Patent</td><td>AI-based wearable telemedicine system for continuous monitoring, early detection and diagnosis of heart disease</td><td>filed 2023</td></tr>
-            <tr><td>Patent</td><td>AIS signal booster using a Yagi antenna and LNA</td><td>IDP000106041</td></tr>
-            <tr><td>Patent</td><td>Navigation-buoy condition monitor with lantern light-intensity sensor</td><td>IDP000099725</td></tr>
-            <tr><td>Patent</td><td>Fish message on an AIS Class B transceiver</td><td>IDP000098888</td></tr>
-            <tr><td>Design</td><td>Smart buoy lantern</td><td>IDD000087285</td></tr>
-            <tr><td>Copyright</td><td>Mush Trace — food and agriculture supply-chain app with blockchain smart contracts and IoT</td><td>000973190</td></tr>
-            <tr><td>Copyright</td><td>Firmware for a smart buoy lantern using LoRaWAN</td><td>000941164</td></tr>
-            <tr><td>Copyright</td><td>Kardiolins EK12L ECG dashboard</td><td>001028069</td></tr>
-            <tr><td>Copyright</td><td>Light-spectrum characteristics of meat (reflectance dataset)</td><td>000556678</td></tr>
-            <tr><td>Copyright</td><td>SMART-DDR website for bone and fracture classification</td><td>000422920</td></tr>
-            <tr><td>Copyright</td><td>SisMonSBNP v1.0 — aids-to-navigation monitoring</td><td>000519422</td></tr>
-            <tr><td>Copyright</td><td>SisMonEKG1L — single-lead ECG monitoring</td><td>000665589</td></tr>
-            <tr><td>Copyright</td><td>TEWS Mobile — InaBuoy configuration and monitoring over Bluetooth Low Energy</td><td>000524360</td></tr>
-            <tr><td>Copyright</td><td>MyHealthy v1.0</td><td>000566109</td></tr>
-            <tr><td>Copyright</td><td>SONIK DC Charging Proxy</td><td>000422965</td></tr>
-            <tr><td>Copyright</td><td>Ocean Bottom Unit simulator for testing the Ina-Buoy tsunami detection system</td><td>000385956</td></tr>
-          </tbody>
-        </table>
-      </details>
     </section>
 
-    <section id="cv">
-      <h2><span class="n">06</span>Education and appointments</h2>
-      <div class="grid2">
-        <div>
-          <h3 style="margin-bottom:12px" class="muted small">EDUCATION</h3>
-          <ol class="tl" reversed>
-            <li><div class="when">2024–2026</div><div><h3>M.T., Informatics (Smart Systems)</h3><p>Institut Teknologi Bandung. Thesis: temporal channel memory and weather data for LoRaWAN SNR prediction in edge-based proactive communication for aids to navigation. Advisor: Dr. Fetty Fitriyanti Lubis.</p></div></li>
-            <li><div class="when">2022</div><div><h3>S.Kom., Informatics</h3><p>Universitas Mercu Buana. Thesis: image transmission over a satellite link for the Merah-Putih tsunami buoy.</p></div></li>
-            <li><div class="when">2018</div><div><h3>A.Md., Computer Engineering</h3><p>IPB University. Final project: contactless toll-gate payment using visible light communication.</p></div></li>
+    <section id="publications" aria-labelledby="h-publications">
+      <div class="section-head">
+        <h2 id="h-publications">Publications</h2>
+        <p>Full and current list on <a href="https://scholar.google.com/citations?user=kCFT_XIAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0009-0009-6527-0427">ORCID</a>.</p>
+      </div>
+      <div>
+        <div class="year-group">
+          <h3 class="year">2026</h3>
+          <ol class="pub-list">
+            <li class="pub">
+              <h4>Temporal Channel Memory versus Weather Data in Edge-Based LoRaWAN Proactive Communication for Tropical Maritime Navigation</h4>
+              <p class="authors"><b>F. A. Majid</b>, F. F. Lubis</p>
+              <p class="venue">JOIV: International Journal on Informatics Visualization</p>
+              <p class="meta"><span class="status status-open">In press</span></p>
+            </li>
+            <li class="pub">
+              <h4>Data Contract Management and API Governance as Proposed Enablers of Cross-System Data Integrity: A Documentary Case Study in Digital Logistics Platforms</h4>
+              <p class="authors"><b>F. A. Majid</b>*, Y. Putra, F. Firmansyah, L. P. Yulianti, K. Surendro</p>
+              <p class="venue">International Journal of Information Systems and Change Management (Inderscience)</p>
+              <p class="meta"><span class="status status-open">In press</span><span>* corresponding author</span></p>
+            </li>
           </ol>
         </div>
-        <div>
-          <h3 style="margin-bottom:12px" class="muted small">APPOINTMENTS</h3>
-          <ol class="tl" reversed>
-            <li><div class="when">2025–2026</div><div><h3>Study assignment, M.T. programme</h3><p>BRIN, on leave for graduate study at ITB</p></div></li>
-            <li><div class="when">2024–2025</div><div><h3>Engineer (Perekayasa Ahli Pertama)</h3><p>Research Center for Electronics, BRIN</p></div></li>
-            <li><div class="when">2020–2024</div><div><h3>Research and Engineering Technician</h3><p>Research Center for Electronics, BRIN</p></div></li>
-            <li><div class="when">2019–2020</div><div><h3>Research and Engineering Technician</h3><p>Center for Electronics Technology, BPPT (now BRIN)</p></div></li>
-            <li><div class="when">2018–2019</div><div><h3>Software Developer</h3><p>PT Penerbit Erlangga</p></div></li>
+        <div class="year-group">
+          <h3 class="year">2025</h3>
+          <ol class="pub-list">
+            <li class="pub" id="pub-iciss2025">
+              <h4>Bone Abnormality Classification using Deep Learning on Radiographic Images</h4>
+              <p class="authors"><b>F. A. Majid</b>, A. I. Nurwidya, R. Firdaus, Riyanto, P. L. Widati, A. Astasari, R. Febryarto, S. H. Supangkat, D. W. Anggara</p>
+              <p class="venue">2025 International Conference on ICT for Smart Society (ICISS), IEEE, pp. 1–6</p>
+              <p class="meta"><span class="status">Conference</span><span class="selected">Selected</span><a href="https://doi.org/10.1109/ICISS66954.2025.11389575">doi:10.1109/ICISS66954.2025.11389575</a></p>
+            </li>
+            <li class="pub" id="pub-blockchain2025">
+              <h4>Blockchain-Based Traceability System on Edge Devices for Agriculture Supply Chain Monitoring</h4>
+              <p class="authors">C. W. Purnaadi, A. A. N. A. Kusuma, T. Agastani, I. P. A. Yogiswara, <b>F. A. Majid</b>, et al.</p>
+              <p class="venue">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 91–96</p>
+              <p class="meta"><span class="status">Conference</span><span class="selected">Selected</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350183">doi:10.1109/ICRAMET67419.2025.11350183</a></p>
+            </li>
+            <li class="pub" id="pub-lora2025">
+              <h4>Performance Assessment of LoRa Propagation Models Based on Seaport Field Measurements</h4>
+              <p class="authors">A. A. Rasyiid, A. Kurnianto, <b>F. A. Majid</b>, L. L. Jannah, et al.</p>
+              <p class="venue">2025 International Conference on Radar, Antenna, Microwave, Electronics, and Telecommunications (ICRAMET), IEEE, pp. 79–84</p>
+              <p class="meta"><span class="status">Conference</span><span class="selected">Selected</span><a href="https://doi.org/10.1109/ICRAMET67419.2025.11350060">doi:10.1109/ICRAMET67419.2025.11350060</a></p>
+            </li>
+            <li class="pub">
+              <h4>An Explainable Deep Learning Framework for Diagnostic Imaging: Enhancing Bone Abnormality Detection with SE Attention and Grad-CAM</h4>
+              <p class="authors">Riyanto, A. I. Nurwidya, <b>F. A. Majid</b>, R. Firdaus</p>
+              <p class="venue">SSRN</p>
+              <p class="meta"><span class="status">Preprint</span><span class="selected">Selected</span><a href="https://doi.org/10.2139/ssrn.5810766">doi:10.2139/ssrn.5810766</a></p>
+            </li>
+          </ol>
+        </div>
+        <div class="year-group">
+          <h3 class="year">2024</h3>
+          <ol class="pub-list">
+            <li class="pub">
+              <h4>Development of Insulation Test System on DC Electric Vehicle Charging Station</h4>
+              <p class="authors">K. Fauziah, J. Nathaniel, E. R. Priandana, A. I. Nurwidya, P. L. Widati, <b>F. A. Majid</b>, A. Sarotama, Riza</p>
+              <p class="venue">AIP Conference Proceedings 3069(1), 020126</p>
+              <p class="meta"><span class="status">Conference</span><a href="https://doi.org/10.1063/5.0205767">doi:10.1063/5.0205767</a></p>
+            </li>
+            <li class="pub">
+              <h4>Chicken Meat and Beef Identification in UV-Vis Absorbance Spectrum by Applying Savitzky-Golay Method</h4>
+              <p class="authors">M. F. Dewi, Y. Prihhapso, L. Setianingrum, M. Hamidah, M. Y. Firdaus, A. I. Nurwidya, T. Pramudya, <b>F. A. Majid</b>, et al.</p>
+              <p class="venue">Journal of Physics: Conference Series 2733(1), 012001</p>
+              <p class="meta"><span class="status">Conference</span><a href="https://doi.org/10.1088/1742-6596/2733/1/012001">doi:10.1088/1742-6596/2733/1/012001</a></p>
+            </li>
+          </ol>
+        </div>
+        <div class="year-group">
+          <h3 class="year">2023</h3>
+          <ol class="pub-list">
+            <li class="pub">
+              <h4>Development of Mobile Biosensor Reader for Wearable Sweat Glucose Biosensor Application</h4>
+              <p class="authors">P. Busono, R. Febryarto, R. A. Ma'arif, I. M. Astawa, I. P. A. Yogiswara, S. Karim, <b>F. A. Majid</b>, et al.</p>
+              <p class="venue">Journal of Physics: Conference Series 2596(1), 012031</p>
+              <p class="meta"><span class="status">Conference</span><a href="https://doi.org/10.1088/1742-6596/2596/1/012031">doi:10.1088/1742-6596/2596/1/012031</a></p>
+            </li>
           </ol>
         </div>
       </div>
     </section>
 
-    <section id="contact">
-      <h2><span class="n">07</span>Contact</h2>
-      <div class="contact">
-        <p class="lede">Open to collaboration on IoT security, edge AI, and post-quantum cryptography for constrained devices.</p>
-        <dl>
-          <dt>Email</dt><dd><a href="mailto:faiz007@brin.go.id">faiz007@brin.go.id</a></dd>
-          <dt>Affiliation</dt><dd>Research Center for Electronics, National Research and Innovation Agency (BRIN), Indonesia</dd>
-          <dt>ORCID</dt><dd><a href="https://orcid.org/0009-0009-6527-0427">0009-0009-6527-0427</a></dd>
-          <dt>Scopus ID</dt><dd><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000">58684728000</a></dd>
-        </dl>
+    <section id="projects" class="stacked" aria-labelledby="h-projects">
+      <div class="section-head">
+        <h2 id="h-projects">Research projects</h2>
+        <p>Team member unless stated otherwise.</p>
+      </div>
+      <div>
+        <div class="ticks" aria-hidden="true"><div><span>2019</span><span>2020</span><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span></div></div>
+        <ol class="projects">
+          <li class="project">
+            <p class="when">2024–2026</p>
+            <div class="what"><h3>Edge-based LoRaWAN SNR prediction for aids-to-navigation infrastructure</h3><p>Master's thesis, Institut Teknologi Bandung · BRIN study assignment</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:6/9"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2025</p>
+            <div class="what"><h3>Blockchain and IoT traceability for food and agriculture supply chains</h3><p>Upgradeable smart contracts on edge devices · Partner: PT Jamur Cikuda Nusantara</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:7/8"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2025</p>
+            <div class="what"><h3>IoT monitoring of aids to navigation</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:7/8"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2025</p>
+            <div class="what"><h3>e-Navigation for smart-port maritime safety</h3><p>Partner: Distrik Navigasi Tanjung Intan</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:7/8"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2023–2025</p>
+            <div class="what"><h3>Mobile reader for a wearable sweat-glucose biosensor</h3><p>Funded by RIIM (BRIN research and innovation grant)</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:5/8"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2023</p>
+            <div class="what"><h3>Halal meat identification with UV-Vis spectroscopy</h3><p>Savitzky–Golay filtering of absorbance spectra</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:5/6"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2022–2024</p>
+            <div class="what"><h3>50 kW DC fast-charging system and HMI for electric vehicles</h3><p>Partner: PT IMS</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:4/7"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2022</p>
+            <div class="what"><h3>EV charging station and charging management system</h3><p>Partner: PT IMS</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:4/5"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2022</p>
+            <div class="what"><h3>Direct Digital Radiography for medical imaging</h3><p>Partners: Universitas Gadjah Mada, PT Madeena</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:4/5"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2019–2023</p>
+            <div class="what"><h3>Fishing-ground information broadcast over AIS Class B</h3><p>Partner: PT Navicom</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:1/6"></i></div>
+          </li>
+          <li class="project">
+            <p class="when">2019–2022</p>
+            <div class="what"><h3>Tsunami detection buoy for the Indonesia Tsunami Early Warning System</h3><p>National Strategic Project · Partner: PT PAL</p></div>
+            <div class="track" aria-hidden="true"><i style="grid-column:1/5"></i></div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="ip" aria-labelledby="h-ip">
+      <div class="section-head">
+        <h2 id="h-ip">Intellectual property</h2>
+        <p>27 records as a member of the inventor or author team; 15 are registered. Registered and selected records are listed here.</p>
+      </div>
+      <div>
+        <div class="ip-group">
+          <h3 id="ip-patents"><b>14</b> <span>Patents</span></h3>
+          <div>
+            <p class="ip-count">5 of 14 listed</p>
+            <ul class="ip-list" aria-labelledby="ip-patents">
+              <li><span class="ip-title">Edge-device system and CNN-based method for arrhythmia classification and heart-disease prediction</span> <span class="ip-no">filed 2024</span></li>
+              <li><span class="ip-title">AI-based wearable telemedicine system for continuous monitoring, early detection and diagnosis of heart disease</span> <span class="ip-no">filed 2023</span></li>
+              <li><span class="ip-title">AIS signal booster using a Yagi antenna and LNA</span> <span class="ip-no">IDP000106041</span></li>
+              <li><span class="ip-title">Navigation-buoy condition monitor with lantern light-intensity sensor</span> <span class="ip-no">IDP000099725</span></li>
+              <li><span class="ip-title">Fish message on an AIS Class B transceiver</span> <span class="ip-no">IDP000098888</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ip-group">
+          <h3 id="ip-designs"><b>2</b> <span>Industrial designs</span></h3>
+          <div>
+            <p class="ip-count">1 of 2 listed</p>
+            <ul class="ip-list" aria-labelledby="ip-designs">
+              <li><span class="ip-title">Smart buoy lantern</span> <span class="ip-no">IDD000087285</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="ip-group">
+          <h3 id="ip-copyrights"><b>11</b> <span>Copyrights <small>(software, dataset)</small></span></h3>
+          <div>
+            <p class="ip-count">All 11 listed</p>
+            <ul class="ip-list" aria-labelledby="ip-copyrights">
+              <li><span class="ip-title">Mush Trace — food and agriculture supply-chain app with blockchain smart contracts and IoT</span> <span class="ip-no">000973190</span></li>
+              <li><span class="ip-title">Firmware for a smart buoy lantern using LoRaWAN</span> <span class="ip-no">000941164</span></li>
+              <li><span class="ip-title">Kardiolins EK12L ECG dashboard</span> <span class="ip-no">001028069</span></li>
+              <li><span class="ip-title">Light-spectrum characteristics of meat (reflectance dataset)</span> <span class="ip-no">000556678</span></li>
+              <li><span class="ip-title">SMART-DDR website for bone and fracture classification</span> <span class="ip-no">000422920</span></li>
+              <li><span class="ip-title">SisMonSBNP v1.0 — aids-to-navigation monitoring</span> <span class="ip-no">000519422</span></li>
+              <li><span class="ip-title">SisMonEKG1L — single-lead ECG monitoring</span> <span class="ip-no">000665589</span></li>
+              <li><span class="ip-title">TEWS Mobile — InaBuoy configuration and monitoring over Bluetooth Low Energy</span> <span class="ip-no">000524360</span></li>
+              <li><span class="ip-title">MyHealthy v1.0</span> <span class="ip-no">000566109</span></li>
+              <li><span class="ip-title">SONIK DC Charging Proxy</span> <span class="ip-no">000422965</span></li>
+              <li><span class="ip-title">Ocean Bottom Unit simulator for testing the Ina-Buoy tsunami detection system</span> <span class="ip-no">000385956</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv" class="stacked" aria-labelledby="h-cv">
+      <h2 id="h-cv">Education and appointments</h2>
+      <div class="cv">
+        <div>
+          <h3>Education</h3>
+          <ol class="edu">
+            <li>
+              <p class="when">2024–2026</p>
+              <h4><span class="degree">M.T.,</span> Informatics (Smart Systems)</h4>
+              <p class="org">Institut Teknologi Bandung.</p>
+              <p class="note">Thesis: temporal channel memory and weather data for LoRaWAN SNR prediction in edge-based proactive communication for aids to navigation. Advisor: Dr. Fetty Fitriyanti Lubis.</p>
+            </li>
+            <li>
+              <p class="when">2022</p>
+              <h4><span class="degree">S.Kom.,</span> Informatics</h4>
+              <p class="org">Universitas Mercu Buana.</p>
+              <p class="note">Thesis: image transmission over a satellite link for the Merah-Putih tsunami buoy.</p>
+            </li>
+            <li>
+              <p class="when">2018</p>
+              <h4><span class="degree">A.Md.,</span> Computer Engineering</h4>
+              <p class="org">IPB University.</p>
+              <p class="note">Final project: contactless toll-gate payment using visible light communication.</p>
+            </li>
+          </ol>
+        </div>
+        <div>
+          <h3>Appointments</h3>
+          <ol class="jobs">
+            <li>
+              <p class="when">2025–2026</p>
+              <h4>Study assignment, M.T. programme</h4>
+              <p class="org">BRIN, on leave for graduate study at ITB</p>
+            </li>
+            <li>
+              <p class="when">2024–2025</p>
+              <h4>Engineer (Perekayasa Ahli Pertama)</h4>
+              <p class="org">Research Center for Electronics, BRIN</p>
+            </li>
+            <li>
+              <p class="when">2020–2024</p>
+              <h4>Research and Engineering Technician</h4>
+              <p class="org">Research Center for Electronics, BRIN</p>
+            </li>
+            <li>
+              <p class="when">2019–2020</p>
+              <h4>Research and Engineering Technician</h4>
+              <p class="org">Center for Electronics Technology, BPPT (now BRIN)</p>
+            </li>
+            <li>
+              <p class="when">2018–2019</p>
+              <h4>Software Developer</h4>
+              <p class="org">PT Penerbit Erlangga</p>
+            </li>
+          </ol>
+        </div>
       </div>
     </section>
   </div>
+
+  <section id="contact" class="contact" aria-labelledby="h-contact">
+    <div class="wrap">
+      <div>
+        <h2 id="h-contact">Contact</h2>
+        <p class="lead">Open to collaboration on IoT security, edge AI, and post-quantum cryptography for constrained devices.</p>
+        <a class="mail" href="mailto:faiz007@brin.go.id">faiz007@brin.go.id</a>
+      </div>
+      <dl>
+        <div><dt>Affiliation</dt><dd>Research Center for Electronics, National Research and Innovation Agency (BRIN), Indonesia</dd></div>
+        <div><dt>ORCID</dt><dd><a href="https://orcid.org/0009-0009-6527-0427">0009-0009-6527-0427</a></dd></div>
+        <div><dt>Scopus ID</dt><dd><a href="https://www.scopus.com/authid/detail.uri?authorId=58684728000">58684728000</a></dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
 
 <footer>
@@ -492,18 +751,54 @@
 </footer>
 
 <script>
-  (function () {
-    var root = document.documentElement, key = "theme";
-    var saved = localStorage.getItem(key);
-    var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
-    if (dark) root.setAttribute("data-theme", "dark");
-    document.getElementById("theme").addEventListener("click", function () {
-      var on = root.getAttribute("data-theme") === "dark";
-      if (on) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
-      localStorage.setItem(key, on ? "light" : "dark");
-    });
-    document.getElementById("y").textContent = new Date().getFullYear();
-  })();
+(function () {
+  var root = document.documentElement, $ = function (id) { return document.getElementById(id); };
+
+  $("theme").addEventListener("click", function () {
+    var dark = root.dataset.theme === "dark";
+    if (dark) delete root.dataset.theme; else root.dataset.theme = "dark";
+    try { localStorage.setItem("theme", dark ? "light" : "dark"); } catch (e) {}
+  });
+
+  /* Mobile menu */
+  var btn = $("menu-btn"), menu = $("menu");
+  function setMenu(open) {
+    btn.setAttribute("aria-expanded", open);
+    btn.textContent = open ? "Close" : "Menu";
+    menu.classList.toggle("open", open);
+  }
+  btn.addEventListener("click", function () { setMenu(btn.getAttribute("aria-expanded") !== "true"); });
+  menu.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && menu.classList.contains("open")) { setMenu(false); btn.focus(); }
+  });
+  document.addEventListener("click", function (e) { if (!e.target.closest(".nav")) setMenu(false); });
+
+  /* Active section: the last one whose top has passed the upper third of the screen */
+  var links = [].slice.call(menu.querySelectorAll("a")), queued = false;
+  var targets = links.map(function (a) { return $(a.hash.slice(1)); });
+  function spy() {
+    queued = false;
+    var line = innerHeight / 3, now = -1;
+    targets.forEach(function (t, i) { if (t.getBoundingClientRect().top <= line) now = i; });
+    if (scrollY > 0 && innerHeight + scrollY >= root.scrollHeight - 4) now = targets.length - 1;
+    links.forEach(function (a, i) { if (i === now) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
+  }
+  addEventListener("scroll", function () { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener("resize", spy);
+  spy();
+
+  /* Draw figures and timeline bars once, when they come into view */
+  var anim = document.querySelectorAll(".topic, .project");
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("seen"); io.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -8% 0px" });
+    anim.forEach(function (el) { io.observe(el); });
+  } else anim.forEach(function (el) { el.classList.add("seen"); });
+
+  $("y").textContent = new Date().getFullYear();
+})();
 </script>
 </body>
 </html>
